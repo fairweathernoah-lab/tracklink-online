@@ -1,0 +1,7 @@
+data/
+__pycache__/
+*.pyc
+.env
+.vercel
+stitch_mike_s_hvac_minimalist_website/
+stitch_mike_s_hvac_minimalist_website.zip
