@@ -1,805 +1,1022 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Mike's HVAC - London, Ontario</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-        darkMode: "class",
-        theme: {
-            extend: {
-                colors: {
-                    "outline": "#74777d",
-                    "inverse-surface": "#2d3133",
-                    "secondary-fixed": "#cfe5ff",
-                    "on-tertiary-container": "#f78b30",
-                    "background": "#f7f9fb",
-                    "on-primary-container": "#96a9be",
-                    "surface-dim": "#d8dadc",
-                    "surface-container": "#eceef0",
-                    "tertiary-fixed-dim": "#ffb783",
-                    "secondary": "#4b6076",
-                    "on-tertiary-fixed-variant": "#713700",
-                    "surface-container-highest": "#e0e3e5",
-                    "on-error-container": "#93000a",
-                    "surface-container-lowest": "#ffffff",
-                    "on-surface": "#191c1e",
-                    "on-tertiary-fixed": "#301400",
-                    "primary-container": "#2c3e50",
-                    "secondary-fixed-dim": "#b3c9e2",
-                    "primary-fixed": "#d1e4fb",
-                    "error": "#ba1a1a",
-                    "outline-variant": "#c4c6cd",
-                    "on-primary": "#ffffff",
-                    "on-error": "#ffffff",
-                    "on-secondary-container": "#50657b",
-                    "tertiary-container": "#612f00",
-                    "error-container": "#ffdad6",
-                    "tertiary-fixed": "#ffdcc5",
-                    "inverse-primary": "#b5c8df",
-                    "on-secondary-fixed": "#051d30",
-                    "on-secondary": "#ffffff",
-                    "surface-container-low": "#f2f4f6",
-                    "inverse-on-surface": "#eff1f3",
-                    "primary": "#162839",
-                    "tertiary": "#411d00",
-                    "secondary-container": "#cce2fc",
-                    "on-tertiary": "#ffffff",
-                    "surface-variant": "#e0e3e5",
-                    "primary-fixed-dim": "#b5c8df",
-                    "on-primary-fixed-variant": "#36485b",
-                    "surface-container-high": "#e6e8ea",
-                    "surface-tint": "#4e6073",
-                    "surface": "#f7f9fb",
-                    "surface-bright": "#f7f9fb",
-                    "on-background": "#191c1e",
-                    "on-primary-fixed": "#091d2e",
-                    "on-secondary-fixed-variant": "#34495e",
-                    "on-surface-variant": "#43474c"
-                },
-                borderRadius: {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-                },
-                spacing: {
-                    "gutter": "24px",
-                    "stack-lg": "32px",
-                    "stack-sm": "8px",
-                    "margin-page": "32px",
-                    "container-max": "1280px",
-                    "stack-md": "16px",
-                    "unit": "8px",
-                    "section-padding": "80px"
-                },
-                fontFamily: {
-                    "body-md": ["Inter", "sans-serif"],
-                    "headline-lg": ["Inter", "sans-serif"],
-                    "headline-xl": ["Inter", "sans-serif"],
-                    "headline-md": ["Inter", "sans-serif"],
-                    "body-lg": ["Inter", "sans-serif"],
-                    "label-md": ["Inter", "sans-serif"],
-                    "label-sm": ["Inter", "sans-serif"]
-                },
-                fontSize: {
-                    "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
-                    "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                    "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                    "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
-                    "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                    "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                    "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }]
-                },
-                boxShadow: {
-                    "level-1": "0px 4px 20px rgba(44, 62, 80, 0.05)",
-                    "level-2": "0px 10px 30px rgba(44, 62, 80, 0.10)"
-                }
-            }
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracklink — Web Design for Small Businesses</title>
+  <meta name="description" content="Affordable, high-quality web design helping local small businesses get online, grow their presence, and reach the customers they deserve." />
+  <link rel="icon" type="image/png" href="uploads/logo-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       oklch(0.11 0.03 245);
+      --navy-mid:   oklch(0.15 0.04 245);
+      --navy-card:  oklch(0.17 0.04 245);
+      --navy-border:oklch(0.22 0.04 245);
+      --gold:       oklch(0.74 0.14 82);
+      --gold-light: oklch(0.84 0.10 82);
+      --silver:     oklch(0.82 0.01 240);
+      --white:      oklch(0.97 0.005 240);
+      --muted:      oklch(0.60 0.02 240);
+      --font: 'Plus Jakarta Sans', sans-serif;
     }
-</script>
-<style>
-    .material-symbols-outlined {
-        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
+
     html { scroll-behavior: smooth; }
-</style>
+
+    body {
+      font-family: var(--font);
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+    .gold { color: var(--gold); }
+    .silver { color: var(--silver); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 0;
+      transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: oklch(0.11 0.03 245 / 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 oklch(0.22 0.04 245);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 44px;
+      filter: drop-shadow(0 0 8px oklch(0.74 0.14 82 / 0.3));
+    }
+    .nav-logo-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--silver) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--silver);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.btn-nav,
+    .btn-nav {
+      background: var(--gold);
+      color: #ffffff !important;
+      padding: 0.55rem 1.3rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 14px oklch(0.74 0.14 82 / 0.55), 0 2px 8px oklch(0.74 0.14 82 / 0.35);
+      text-shadow: 0 1px 4px oklch(0 0 0 / 0.25);
+    }
+    .nav-links a.btn-nav:hover,
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      color: #ffffff !important;
+      box-shadow: 0 0 24px oklch(0.74 0.14 82 / 0.75), 0 4px 16px oklch(0.74 0.14 82 / 0.45);
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--silver);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 50%, oklch(0.18 0.06 240 / 0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, oklch(0.25 0.10 82 / 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 50% at 10% 80%, oklch(0.20 0.04 240 / 0.4) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(oklch(0.22 0.04 245 / 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(0.22 0.04 245 / 0.3) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid oklch(0.74 0.14 82 / 0.35);
+      border-radius: 100px;
+      background: oklch(0.74 0.14 82 / 0.07);
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
+      text-wrap: balance;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(120deg, var(--silver) 0%, var(--gold) 55%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px oklch(0.74 0.14 82 / 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px oklch(0.74 0.14 82 / 0.45);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--silver);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--navy-border);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--silver);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .stats-bar {
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 2rem 0;
+      background: var(--navy-mid);
+    }
+    .stats-inner {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--silver) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    section { padding: 7rem 0; }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    #about { background: var(--navy-mid); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .about-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--silver) 0%, var(--gold) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .about-badge-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .about-badge-text span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--silver) 0%, var(--gold) 100%);
+    }
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .about-value {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .about-value-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: oklch(0.74 0.14 82 / 0.12);
+      border: 1px solid oklch(0.74 0.14 82 / 0.25);
+    }
+    .about-value-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+    .about-value-text p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    #services { background: var(--navy); }
+    .pricing-header { margin-bottom: 3.5rem; }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px oklch(0 0 0 / 0.4);
+    }
+    .pricing-card.featured {
+      border-color: oklch(0.74 0.14 82 / 0.5);
+      background: oklch(0.17 0.05 245);
+      box-shadow: 0 0 0 1px oklch(0.74 0.14 82 / 0.2), 0 20px 60px oklch(0 0 0 / 0.35);
+    }
+    .pricing-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 20px 20px 0 0;
+    }
+    .badge-recommended {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 1.1rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .plan-price {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .plan-price sup {
+      font-size: 1.4rem;
+      vertical-align: super;
+      font-weight: 600;
+    }
+    .plan-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--navy-border);
+    }
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--silver);
+      line-height: 1.4;
+    }
+    .plan-features li .check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pricing-card:not(.featured) .check {
+      background: oklch(0.82 0.01 240 / 0.15);
+      color: var(--silver);
+    }
+    .pricing-card.featured .check {
+      background: oklch(0.74 0.14 82 / 0.18);
+      color: var(--gold);
+    }
+    .btn-plan {
+      display: block;
+      text-align: center;
+      padding: 0.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-plan-secondary {
+      background: transparent;
+      border: 1px solid var(--navy-border);
+      color: var(--silver);
+    }
+    .btn-plan-secondary:hover {
+      border-color: var(--silver);
+      color: var(--white);
+    }
+    .btn-plan-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy);
+      box-shadow: 0 4px 20px oklch(0.74 0.14 82 / 0.3);
+    }
+    .btn-plan-primary:hover {
+      box-shadow: 0 8px 30px oklch(0.74 0.14 82 / 0.5);
+      transform: translateY(-1px);
+    }
+
+    #contact {
+      background: var(--navy-mid);
+      padding: 6rem 0;
+    }
+    .cta-inner {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cta-glow {
+      position: relative;
+      display: inline-block;
+    }
+    .cta-glow::before {
+      content: '';
+      position: absolute;
+      inset: -60px -80px;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%,
+        oklch(0.74 0.14 82 / 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner .section-title { margin-bottom: 1rem; }
+    .cta-inner .section-sub {
+      max-width: 100%;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+    .cta-email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cta-email-form input,
+    .cta-email-form textarea {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--navy-border);
+      background: var(--navy-card);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .cta-email-form input:focus,
+    .cta-email-form textarea:focus { border-color: var(--gold); }
+    .cta-email-form input::placeholder,
+    .cta-email-form textarea::placeholder { color: var(--muted); }
+    .cta-email-form button {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 14px oklch(0.74 0.14 82 / 0.4);
+    }
+    .cta-email-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px oklch(0.74 0.14 82 / 0.5);
+    }
+    .form-success {
+      display: none;
+      background: oklch(0.74 0.14 82 / 0.12);
+      border: 1px solid oklch(0.74 0.14 82 / 0.3);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 600;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    footer {
+      background: var(--navy);
+      border-top: 1px solid var(--navy-border);
+      padding: 2.5rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 0.6rem; }
+    .footer-logo img {
+      height: 32px;
+      filter: drop-shadow(0 0 6px oklch(0.74 0.14 82 / 0.3));
+    }
+    .footer-logo-text {
+      font-size: 1rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--silver) 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--navy-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: oklch(0.74 0.14 82 / 0.08);
+    }
+    .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: oklch(0.11 0.03 245 / 0.97); flex-direction: column; gap: 0; padding: 1rem 0; border-bottom: 1px solid var(--navy-border); }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 0.75rem 2rem; }
+      .btn-nav { margin: 0.5rem 2rem; display: block; text-align: center; }
+      .nav-hamburger { display: flex; }
+      .hero-sub { margin: 0 auto 2.2rem; }
+      .hero-ctas { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { order: -1; }
+      .pricing-cards { grid-template-columns: 1fr; max-width: 420px; }
+      .footer-inner { flex-direction: column; text-align: center; align-items: center; }
+      .cta-email-form { flex-direction: column; }
+      .stats-inner { gap: 2rem; justify-content: center; }
+    }
+  </style>
 </head>
-<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<body>
 
-<!-- Navigation -->
-<header class="fixed top-0 w-full z-50 bg-slate-50/90 backdrop-blur-xl border-b border-slate-200 shadow-level-1">
-    <div class="max-w-[1280px] mx-auto px-8 h-20 flex items-center justify-between">
-        <a href="#home" class="text-xl font-black text-slate-900 tracking-tighter">Mike's HVAC</a>
-        <nav class="hidden md:flex items-center gap-2">
-            <a href="#services" class="px-4 py-2 text-slate-500 font-medium hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors font-label-md text-label-md">Services</a>
-            <a href="#about" class="px-4 py-2 text-slate-500 font-medium hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors font-label-md text-label-md">About</a>
-            <a href="#how-it-works" class="px-4 py-2 text-slate-500 font-medium hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors font-label-md text-label-md">How It Works</a>
-            <a href="#testimonials" class="px-4 py-2 text-slate-500 font-medium hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors font-label-md text-label-md">Testimonials</a>
-        </nav>
-        <div class="flex items-center gap-4">
-            <button class="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors">
-                Get a Free Quote
-            </button>
-            <button class="md:hidden p-2 text-slate-900">
-                <span class="material-symbols-outlined">menu</span>
-            </button>
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="nav-logo">
+          <img src="uploads/logo-transparent.png" alt="Tracklink Logo" />
+          <span class="nav-logo-text">Tracklink</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="btn-nav">Get Started</a></li>
+        </ul>
+        <div class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
         </div>
+      </div>
     </div>
-</header>
+  </nav>
 
-<main class="flex-grow pt-20">
-
-    <!-- ===================== HOME / HERO ===================== -->
-    <section id="home" class="relative pt-24 pb-section-padding px-6 lg:px-margin-page max-w-container-max mx-auto flex flex-col lg:flex-row items-center gap-stack-lg">
-        <div class="w-full lg:w-1/2 flex flex-col gap-stack-md z-10">
-            <div class="inline-flex items-center gap-2 bg-surface-container rounded-full px-4 py-2 w-fit">
-                <span class="w-2 h-2 rounded-full bg-primary"></span>
-                <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Serving London, Ontario</span>
-            </div>
-            <h1 class="font-headline-xl text-headline-xl text-on-background max-w-2xl">
-                Heating &amp; Cooling You Can Count On
-            </h1>
-            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-                Reliable, efficient, and professional HVAC services for your home and business. We ensure your comfort year-round with expert installations, repairs, and maintenance.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                <button class="inline-flex items-center justify-center px-8 py-4 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:shadow-level-2 transition-shadow">
-                    Get a Free Quote
-                </button>
-                <button class="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-outline text-primary rounded-full font-label-md text-label-md hover:bg-surface-container-low transition-colors gap-2">
-                    <span class="material-symbols-outlined text-[20px]">call</span>
-                    (598) 223-4827
-                </button>
-            </div>
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+            Web Design for Small Businesses
+          </div>
+          <h1 class="hero-title">
+            Your Business Deserves a Website That<br />
+            <span class="highlight">Works as Hard as You Do</span>
+          </h1>
+          <p class="hero-sub">
+            Affordable, high-quality web design helping local small businesses get online, grow their presence, and reach the customers they deserve.
+          </p>
+          <div class="hero-ctas">
+            <a href="#services" class="btn-primary">
+              See Our Plans
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#about" class="btn-secondary">Learn More</a>
+          </div>
         </div>
-        <div class="w-full lg:w-1/2 relative h-[500px] rounded-xl overflow-hidden shadow-level-1">
-            <img alt="Modern high-efficiency HVAC outdoor unit next to a modern home exterior" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaJPSO_3Ylk7XFvwgkoA0EWqgxDlp_kXB7eewCAqBWcmFx6Wps_rBh4gDjFPz0RQ0gL5L8ikeWVacCoaZ96U10CyJnDko3iuLXMGYsmnXfPxzmSJx3bpTTnlTuXsDlxlBBQVxwP9--LNyfs4JQd0STMTJrrhCC2tAPdd5ocn3IB935iZa7F57ghZEgFgPMbToU2yZB5YdSCq2X32EvVzgZ1bqWT9Nl3m6fjKX7Gk9_nIhNZUDmuU_XjRlzpK2rU0CCtmB4eMiVun8"/>
-        </div>
-    </section>
-
-    <!-- Trust Badges -->
-    <section class="bg-surface-container-lowest py-12 px-6 lg:px-margin-page border-y border-outline-variant/30">
-        <div class="max-w-container-max mx-auto flex flex-wrap justify-center gap-8 md:gap-16">
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-primary text-[28px]">verified_user</span>
-                <span class="font-label-md text-label-md text-on-surface">Licensed &amp; Insured</span>
-            </div>
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-primary text-[28px]">emergency</span>
-                <span class="font-label-md text-label-md text-on-surface">24/7 Emergency Service</span>
-            </div>
-            <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-primary text-[28px]">request_quote</span>
-                <span class="font-label-md text-label-md text-on-surface">Free Estimates</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== SERVICES ===================== -->
-    <section id="services" class="w-full max-w-container-max mx-auto px-margin-page pb-section-padding pt-section-padding">
-        <!-- Section Header -->
-        <div class="mb-section-padding text-center max-w-4xl mx-auto flex flex-col items-center">
-            <span class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md uppercase tracking-wider mb-stack-lg">Our Expertise</span>
-            <h2 class="font-headline-xl text-headline-xl text-primary mb-stack-md">Engineered for your comfort.</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                From emergency repairs in the dead of winter to routine air quality improvements, our certified technicians deliver precise, reliable solutions tailored to your home's unique climate needs.
-            </p>
-        </div>
-        <!-- Services Bento Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-            <!-- AC Installation (Large Feature) -->
-            <div class="md:col-span-8 bg-surface-container-lowest rounded-2xl p-stack-lg shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between overflow-hidden relative group">
-                <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest to-transparent z-10 w-2/3 hidden md:block"></div>
-                <img alt="Clean modern air conditioning unit installed in a bright minimalist white room" class="absolute right-0 top-0 bottom-0 h-full w-1/2 object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 hidden md:block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnq3S1u3wU8mmnrpZrNaYxA0LRx2QWeEHfRYUEgREBYfAaoB6EMDZrEpafIGlZY_qylJ1zS4pMzYFibL6zrUSs1YPVKyAKfo1jDDv-n7dBG8Fnlu6R2ubg4b9JBlOf7X_IrudiUM10Uv9R0f9vwByi52rsvYUN_iWxlJAmWr143MGgG4HxL5tkwy-_JyrRDXBJOmb00FWrQIQBAmp5kzLXsDcpIbeRjDXMJPu9WaU6ZmoC2AdwE1b0Z1WKPC14OEwVBUOUvB815kc"/>
-                <div class="relative z-20 flex flex-col h-full max-w-md">
-                    <div>
-                        <div class="h-12 w-12 bg-secondary-fixed text-on-secondary-fixed rounded-full flex items-center justify-center mb-stack-md">
-                            <span class="material-symbols-outlined">ac_unit</span>
-                        </div>
-                        <h3 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">AC Installation</h3>
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
-                            Upgrade to high-efficiency cooling. We size, select, and install top-tier air conditioning systems designed to cut energy costs while maintaining perfect indoor temperatures during peak summer heat.
-                        </p>
-                    </div>
-                    <div>
-                        <button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors inline-flex items-center gap-2">
-                            Book Installation <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <!-- Emergency Service -->
-            <div class="md:col-span-4 bg-error-container rounded-2xl p-stack-lg shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col">
-                <div class="h-12 w-12 bg-on-error-container text-error-container rounded-full flex items-center justify-center mb-stack-md">
-                    <span class="material-symbols-outlined">emergency</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-on-error-container mb-stack-sm">Emergency Service</h3>
-                <p class="font-body-md text-body-md text-on-error-container opacity-90 mb-stack-lg flex-grow">
-                    Heating failed in a blizzard? AC down in a heatwave? Our rapid-response emergency team is available 24/7 to restore your home's comfort immediately.
-                </p>
-                <button class="bg-on-error-container text-on-error px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity w-full text-center">
-                    Call Now
-                </button>
-            </div>
-            <!-- Furnace Installation -->
-            <div class="md:col-span-4 bg-surface-container-lowest rounded-2xl p-stack-lg shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col">
-                <div class="h-12 w-12 bg-tertiary-fixed text-on-tertiary-fixed rounded-full flex items-center justify-center mb-stack-md">
-                    <span class="material-symbols-outlined">mode_heat</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Furnace Installation</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg flex-grow">
-                    Reliable, whisper-quiet warmth. We specialize in modern gas, electric, and oil furnace installations, ensuring your system runs optimally through the harshest winters.
-                </p>
-                <a class="font-label-md text-label-md text-primary hover:text-secondary transition-colors inline-flex items-center gap-1" href="#">
-                    Learn More <span class="material-symbols-outlined text-sm">chevron_right</span>
-                </a>
-            </div>
-            <!-- HVAC Repair -->
-            <div class="md:col-span-4 bg-surface-container-lowest rounded-2xl p-stack-lg shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col">
-                <div class="h-12 w-12 bg-primary-fixed text-on-primary-fixed rounded-full flex items-center justify-center mb-stack-md">
-                    <span class="material-symbols-outlined">handyman</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">HVAC Repair</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg flex-grow">
-                    Strange noises or weak airflow? Our diagnostic technicians pinpoint issues quickly and provide transparent, lasting repairs for all makes and models.
-                </p>
-                <a class="font-label-md text-label-md text-primary hover:text-secondary transition-colors inline-flex items-center gap-1" href="#">
-                    Book Repair <span class="material-symbols-outlined text-sm">chevron_right</span>
-                </a>
-            </div>
-            <!-- Duct Cleaning -->
-            <div class="md:col-span-4 bg-surface-container-lowest rounded-2xl p-stack-lg shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col">
-                <div class="h-12 w-12 bg-surface-variant text-on-surface-variant rounded-full flex items-center justify-center mb-stack-md">
-                    <span class="material-symbols-outlined">air</span>
-                </div>
-                <h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Duct Cleaning</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg flex-grow">
-                    Breathe easier. We remove dust, allergens, and debris from your home's ventilation system, improving indoor air quality and system efficiency.
-                </p>
-                <a class="font-label-md text-label-md text-primary hover:text-secondary transition-colors inline-flex items-center gap-1" href="#">
-                    Learn More <span class="material-symbols-outlined text-sm">chevron_right</span>
-                </a>
-            </div>
-            <!-- Maintenance Plans (Full Width Banner) -->
-            <div class="md:col-span-12 bg-primary text-on-primary rounded-2xl p-stack-lg md:p-12 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 mt-stack-md flex flex-col md:flex-row items-center justify-between gap-gutter relative overflow-hidden">
-                <div class="absolute -right-20 -top-20 opacity-10 pointer-events-none">
-                    <span class="material-symbols-outlined text-[300px]" style="font-variation-settings: 'FILL' 1;">verified</span>
-                </div>
-                <div class="max-w-2xl relative z-10">
-                    <div class="inline-flex items-center gap-2 bg-on-primary text-primary px-3 py-1 rounded-full font-label-sm text-label-sm mb-stack-md">
-                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span> Premium Value
-                    </div>
-                    <h3 class="font-headline-lg text-headline-lg mb-stack-sm">Seasonal Maintenance Plans</h3>
-                    <p class="font-body-lg text-body-lg text-inverse-primary mb-stack-md">
-                        Prevent costly breakdowns before they happen. Our bi-annual tune-ups keep your systems running at peak performance, extend equipment life, and guarantee priority scheduling.
-                    </p>
-                    <ul class="flex flex-col md:flex-row gap-4 font-label-md text-label-md text-on-primary opacity-90 mb-stack-lg md:mb-0">
-                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary-fixed">check_circle</span> 20-Point Inspection</li>
-                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary-fixed">check_circle</span> Filter Replacements</li>
-                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary-fixed">check_circle</span> 15% Repair Discount</li>
-                    </ul>
-                </div>
-                <div class="relative z-10 w-full md:w-auto">
-                    <button class="bg-on-primary text-primary w-full md:w-auto px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-surface-container-highest transition-colors">
-                        View Plan Options
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== ABOUT ===================== -->
-    <section id="about" class="w-full">
-        <!-- About Hero -->
-        <div class="relative w-full py-section-padding px-margin-page overflow-hidden bg-surface-container-lowest">
-            <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div class="flex flex-col gap-stack-lg z-10">
-                    <div class="inline-flex items-center gap-2 bg-surface-container px-4 py-2 rounded-full w-max">
-                        <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">location_on</span>
-                        <span class="font-label-sm text-label-sm text-primary">Proudly serving London, Ontario</span>
-                    </div>
-                    <h2 class="font-headline-xl text-headline-xl text-on-surface">
-                        Bringing Comfort to Your Home, Technical Precision to Our Work.
-                    </h2>
-                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                        At Mike's HVAC, we believe in atmospheric clarity. For over a decade, we've combined rigorous engineering standards with genuine neighborhood service to keep London homes comfortable year-round.
-                    </p>
-                </div>
-                <div class="relative h-[500px] w-full rounded-xl overflow-hidden shadow-level-1">
-                    <img alt="Professional HVAC technician working on a modern unit with precision tools" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKZVfQ9w3yMj_qxKTz6VC_eVLVhvDfbO-y4Uk8xXzf6uhZEonlOjXRnMFVx6qBvQUBrZNZiIvTJgHQs33hhOhYVPUnsKAsyNoufj4CICJ5LtT9_pfsRi3cjfVtZ_Fp0c43_he7HOKQ6Y3HUoqYXCSg6Pss6c9yxi4wWO-JTeO7Fwy5tw8zt-iovFZa4mTaGq6XgVtK4uorEWIvnG9IqWlLj1nhxDKLnFeu08TrYoIWlsLTIlpX2ZKNpLX2e2EhYxUtRIJ3bedKbZo"/>
-                </div>
-            </div>
-        </div>
-        <!-- Our Story -->
-        <div class="py-section-padding px-margin-page bg-background">
-            <div class="max-w-container-max mx-auto">
-                <div class="text-center mb-16">
-                    <h3 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Our Story</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">A decade of dedication to temperature control and air quality in our community.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
-                    <div class="md:col-span-2 md:row-span-2 bg-surface-container-lowest rounded-xl p-8 shadow-level-1 flex flex-col justify-end relative overflow-hidden group">
-                        <img alt="Historical photo of the first Mike's HVAC service van" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBicXKg_AacuQL3ABW4krweqxVnvZb3T2toBjbPN5y_M8TFqV3x2X0W23By-r3JrdTl7BOpm2XNA0rPRSq21G9ez4t8VvICtJXA93ffBLvzLr0GLVGmdfwAdFtmw3FyaSD3_UHzWbXCE2wyPeaR00e1UBhAOZUvvZEmVOycrxElCC3yIlOr6D3rll_Q0tp0nzp24BZBoj0a4MCadKFWxUt4sx44EXd4QwRa8c2darJJ4ZaYNt_h8fcFP3rEJYgZfvUpUoV-tRRG7A0"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-primary-container/90 via-primary-container/50 to-transparent"></div>
-                        <div class="relative z-10 text-on-primary">
-                            <h4 class="font-headline-md text-headline-md mb-stack-sm">Founded on Reliability</h4>
-                            <p class="font-body-md text-body-md opacity-90 max-w-xl">What started as a single van operation in 2014 has grown into London's most trusted climate control team. We built our reputation one perfectly tuned furnace at a time.</p>
-                        </div>
-                    </div>
-                    <div class="bg-surface-container-lowest rounded-xl p-8 shadow-level-1 flex flex-col items-center justify-center text-center">
-                        <span class="material-symbols-outlined text-primary text-4xl mb-stack-md" style="font-variation-settings: 'FILL' 1;">home_repair_service</span>
-                        <h4 class="font-headline-xl text-headline-xl text-primary">10+</h4>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-2">Years of Service</p>
-                    </div>
-                    <div class="bg-surface-container-lowest rounded-xl p-8 shadow-level-1 flex flex-col items-center justify-center text-center">
-                        <span class="material-symbols-outlined text-primary text-4xl mb-stack-md" style="font-variation-settings: 'FILL' 1;">family_home</span>
-                        <h4 class="font-headline-xl text-headline-xl text-primary">5k+</h4>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-2">Local Homes Kept Comfortable</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Mission & Values -->
-        <div class="py-section-padding px-margin-page bg-surface-container-lowest relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-secondary-container/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
-            <div class="max-w-container-max mx-auto relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-                    <div>
-                        <h3 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md">Our Mission</h3>
-                        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
-                            To deliver technical excellence with unmatched transparency. We don't just fix units; we engineer comfortable, breathable, and energy-efficient environments for our neighbors.
-                        </p>
-                        <div class="space-y-6 mt-12">
-                            <div class="flex items-start gap-4 p-6 bg-surface-container rounded-xl shadow-level-1">
-                                <div class="bg-primary-container text-on-primary p-3 rounded-lg">
-                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-headline-md text-headline-md text-on-surface mb-1">Uncompromising Standards</h4>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">We adhere to the strictest industry protocols, ensuring every installation and repair is safe and durable.</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4 p-6 bg-surface-container rounded-xl shadow-level-1">
-                                <div class="bg-primary-container text-on-primary p-3 rounded-lg">
-                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-headline-md text-headline-md text-on-surface mb-1">Honest Pricing</h4>
-                                    <p class="font-body-md text-body-md text-on-surface-variant">No hidden fees or unnecessary upsells. We diagnose accurately and quote clearly.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="relative rounded-xl overflow-hidden shadow-level-1 h-full min-h-[400px]">
-                        <img alt="Clean organized HVAC tools on a workbench" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_h1t8gsey_ZIEONLvfIutJOBGQMc2gBewEumB854IAcrZBZ2aQbCtHCXBx9x-65JQl3qw3XNbP8CSNasqNU-pTOr_tVfv1MJul0sa4C7uo1B3x5LRm8o2BWeEpDr_s4FCtXLxY-FJcF1JYxoG2O6p2lFT16rRDbstRhtWtjnIWjYLwCegWpduTN-eo1UBF_8O3mOd9y6XfPsH5ghrggTQzbXco9E7zsau-rweBHSyhIFADPKM1OdbnHF-wvqD6yUhws8FETh202w"/>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Meet the Team -->
-        <div class="py-section-padding px-margin-page bg-background">
-            <div class="max-w-container-max mx-auto">
-                <div class="text-center mb-16">
-                    <h3 class="font-headline-lg text-headline-lg text-on-surface mb-stack-sm">Meet the Team</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">The certified professionals keeping London comfortable.</p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col items-center text-center">
-                        <div class="w-32 h-32 rounded-full overflow-hidden mb-stack-md border-4 border-surface-container">
-                            <img alt="Mike, Founder and Lead Technician" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPIPBsHhHR4Ve144Q6humDMoIGUBa7CBpqFuoo0xXC4VGwr0YLjYdQq2cCBVGQGK1Mj_s3PoVGXx4xcun75Fbew_ch6wi_wDyIluTuTnwLWpJBDKJ1NNpSI_eOvwg4Y38Ua8l-0DA5umao7qFlYHhsLfh1DDDWZZEc_m2GVWHVTYgS4Ab2HA6m4DsDM85tgI956Vob3ktCLBwPT7ixfeqL9jWjr5-0tk1HbXFNvuMPrndGVQVWtP6LKFXquhrgtsWgfcYEZLPPGb8"/>
-                        </div>
-                        <h4 class="font-headline-md text-headline-md text-on-surface">Mike T.</h4>
-                        <p class="font-label-sm text-label-sm text-primary mb-stack-sm">Founder &amp; Lead Tech</p>
-                    </div>
-                    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col items-center text-center">
-                        <div class="w-32 h-32 rounded-full overflow-hidden mb-stack-md border-4 border-surface-container bg-surface-variant flex items-center justify-center">
-                            <span class="material-symbols-outlined text-outline text-4xl">person</span>
-                        </div>
-                        <h4 class="font-headline-md text-headline-md text-on-surface">Sarah J.</h4>
-                        <p class="font-label-sm text-label-sm text-primary mb-stack-sm">Operations Manager</p>
-                    </div>
-                    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col items-center text-center">
-                        <div class="w-32 h-32 rounded-full overflow-hidden mb-stack-md border-4 border-surface-container bg-surface-variant flex items-center justify-center">
-                            <span class="material-symbols-outlined text-outline text-4xl">person</span>
-                        </div>
-                        <h4 class="font-headline-md text-headline-md text-on-surface">David L.</h4>
-                        <p class="font-label-sm text-label-sm text-primary mb-stack-sm">Senior Installation Tech</p>
-                    </div>
-                    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col items-center text-center">
-                        <div class="w-32 h-32 rounded-full overflow-hidden mb-stack-md border-4 border-surface-container bg-surface-variant flex items-center justify-center">
-                            <span class="material-symbols-outlined text-outline text-4xl">person</span>
-                        </div>
-                        <h4 class="font-headline-md text-headline-md text-on-surface">Join Us</h4>
-                        <p class="font-label-sm text-label-sm text-primary mb-stack-sm">We're Hiring</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== HOW IT WORKS ===================== -->
-    <section id="how-it-works" class="w-full max-w-container-max mx-auto px-8 py-section-padding bg-background">
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-section-padding">
-            <h2 class="font-headline-xl text-headline-xl text-primary mb-stack-md">Seamless Comfort, Simplified.</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">
-                We've engineered our service process to be as reliable and transparent as the systems we install. From your first call to the final handshake, experience professional HVAC care in three clear steps.
-            </p>
-        </div>
-        <!-- Process Steps -->
-        <div class="flex flex-col gap-24 relative">
-            <div class="hidden md:block absolute left-1/2 top-12 bottom-12 w-px bg-surface-variant -translate-x-1/2 z-0"></div>
-            <!-- Step 1 -->
-            <div class="relative z-10 flex flex-col md:flex-row items-center gap-12">
-                <div class="w-full md:w-1/2 flex justify-center md:justify-end">
-                    <div class="bg-surface-container-lowest rounded-xl p-12 shadow-level-1 max-w-md w-full border border-surface-variant hover:shadow-level-2 hover:-translate-y-1 transition-all duration-300">
-                        <div class="w-16 h-16 bg-surface flex items-center justify-center rounded-full mb-stack-lg text-primary">
-                            <span class="material-symbols-outlined text-4xl">calendar_month</span>
-                        </div>
-                        <h3 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">1. Book</h3>
-                        <p class="font-headline-md text-headline-md text-on-surface-variant mb-stack-md" style="font-size:18px;font-weight:500">Online or Phone</p>
-                        <p class="font-body-md text-body-md text-on-surface-variant">
-                            Start with ease. Whether you prefer our streamlined online booking portal or speaking directly with our local dispatch team, securing an appointment fits into your schedule effortlessly.
-                        </p>
-                    </div>
-                </div>
-                <div class="hidden md:flex w-12 h-12 bg-primary-container text-on-primary rounded-full items-center justify-center font-label-md text-label-md shrink-0 border-4 border-background z-10 shadow-sm">01</div>
-                <div class="w-full md:w-1/2 flex justify-center md:justify-start">
-                    <div class="w-full max-w-md h-64 rounded-xl overflow-hidden shadow-level-1">
-                        <img alt="Customer using a smartphone to book an appointment" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3MbWYK3NBkppJ9Nj3v0zLyRI3hOUzU-wCDuqRSw339BFHnTEHXBl0ICzCBNEtBsRT71d6WuVMo71fjzXVkPfU4LbtKTCYrqluLY1s7w7KG336yl6QeOri6XH3zSER7nkm5agSKAxxeK0Z5s8hiGJlDt0y879XmC-12CMJ8M5At_JIlwHtLSDP8qARx20nh4qSHlwxqOvysm9NXLbMbsjRAJizdDFJkRmxGb7soTZUrSXzyllwPdf1bELz37violrEo3IthGxDfLI"/>
-                    </div>
-                </div>
-            </div>
-            <!-- Step 2 -->
-            <div class="relative z-10 flex flex-col md:flex-row-reverse items-center gap-12">
-                <div class="w-full md:w-1/2 flex justify-center md:justify-start">
-                    <div class="bg-surface-container-lowest rounded-xl p-12 shadow-level-1 max-w-md w-full border border-surface-variant hover:shadow-level-2 hover:-translate-y-1 transition-all duration-300">
-                        <div class="w-16 h-16 bg-surface flex items-center justify-center rounded-full mb-stack-lg text-primary">
-                            <span class="material-symbols-outlined text-4xl">engineering</span>
-                        </div>
-                        <h3 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">2. Diagnose</h3>
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md" style="font-size:18px;font-weight:500;color:#43474c">Professional Inspection</p>
-                        <p class="font-body-md text-body-md text-on-surface-variant">
-                            Our certified technicians arrive on time, equipped with advanced diagnostic tools. We identify the root cause of your issues and give you a clear, jargon-free explanation before any work begins.
-                        </p>
-                    </div>
-                </div>
-                <div class="hidden md:flex w-12 h-12 bg-primary-container text-on-primary rounded-full items-center justify-center font-label-md text-label-md shrink-0 border-4 border-background z-10 shadow-sm">02</div>
-                <div class="w-full md:w-1/2 flex justify-center md:justify-end">
-                    <div class="w-full max-w-md h-64 rounded-xl overflow-hidden shadow-level-1">
-                        <img alt="Professional HVAC technician inspecting a modern air unit" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnoeM0TkpE-YSDRGVXPLBIYDaVceDMDtNvbcnEjbVgB1dA8Oyd6JqHiM8p2Gc2OmRg1rW_Iz3cJbT0gzWCxJIiPz-ClrZ1RUdyKs5iYYJo5wfC83ZCOELX8IV6cygxQOh1C1N9PITRLsrrE_G-6m-CMRkSN2maHuRNrZNO1NFn1q7NipNlMBqLvQ9yhkXOQR7BHh0kS9fh38HaAgZeGiZ730aXKXt-CJKQ2Pbs2COzzhKQEweCZohjsC5EAXfZzd9PP481fYyxEfI"/>
-                    </div>
-                </div>
-            </div>
-            <!-- Step 3 -->
-            <div class="relative z-10 flex flex-col md:flex-row items-center gap-12">
-                <div class="w-full md:w-1/2 flex justify-center md:justify-end">
-                    <div class="bg-surface-container-lowest rounded-xl p-12 shadow-level-1 max-w-md w-full border border-surface-variant hover:shadow-level-2 hover:-translate-y-1 transition-all duration-300">
-                        <div class="w-16 h-16 bg-surface flex items-center justify-center rounded-full mb-stack-lg text-primary">
-                            <span class="material-symbols-outlined text-4xl">verified</span>
-                        </div>
-                        <h3 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">3. Fix</h3>
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md" style="font-size:18px;font-weight:500;color:#43474c">Guaranteed Resolution</p>
-                        <p class="font-body-md text-body-md text-on-surface-variant">
-                            With transparent upfront pricing approved by you, we execute the repair or installation with technical precision. We use premium parts and leave your home as clean as we found it.
-                        </p>
-                    </div>
-                </div>
-                <div class="hidden md:flex w-12 h-12 bg-primary-container text-on-primary rounded-full items-center justify-center font-label-md text-label-md shrink-0 border-4 border-background z-10 shadow-sm">03</div>
-                <div class="w-full md:w-1/2 flex justify-center md:justify-start">
-                    <div class="w-full max-w-md h-64 rounded-xl overflow-hidden shadow-level-1 relative">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-surface/20 to-transparent z-10"></div>
-                        <img alt="Modern smart thermostat showing ideal temperature" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGJvvMerpF_vacROwJzirLq5IJBWglez3KBmQGaeUuY58DaKP41qAJUHhKVTPQfsv4U0PS8z31a7eMbKi5iTQD5nrOJ_698MwiqWspGw3x15Ip0izoRSx8rdQk1cbLvFNgqpkPcIifL6zFMXjmnFrYV0HkLxkhT5VRfv3wjKcWDnAoOONN4HmVOIJqFd8beb-c162RzEFop4XvsIeEZnfawXhtjZ9BErtKEeld26iQk2bNYwJxsgRPjeyiLRqzVBV0bHg3drE20As"/>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== TESTIMONIALS ===================== -->
-    <section id="testimonials" class="max-w-container-max mx-auto px-8 py-section-padding space-y-section-padding">
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto space-y-stack-md">
-            <h2 class="font-headline-xl text-headline-xl text-primary">What Our Customers Say</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">
-                We pride ourselves on delivering exceptional HVAC services to the London area. Read how we've helped our neighbors maintain comfortable, efficient homes year-round.
-            </p>
-        </div>
-        <!-- Testimonials Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between space-y-stack-md">
-                <div class="space-y-stack-sm">
-                    <div class="flex text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">
-                        <span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface italic">"Mike's HVAC saved us during the hottest week of the summer! Our AC died on a Sunday, and they had a technician out within hours. Professional, fast, and fairly priced."</p>
-                </div>
-                <div class="flex items-center space-x-stack-sm border-t border-surface-variant pt-stack-sm mt-auto">
-                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md">SJ</div>
-                    <div>
-                        <p class="font-label-md text-label-md text-primary">Sarah Jenkins</p>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant">London, ON</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between space-y-stack-md">
-                <div class="space-y-stack-sm">
-                    <div class="flex text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">
-                        <span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface italic">"We've used Mike's team for annual maintenance for three years now. They are always punctual, explain everything clearly, and never try to upsell us on things we don't need."</p>
-                </div>
-                <div class="flex items-center space-x-stack-sm border-t border-surface-variant pt-stack-sm mt-auto">
-                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md">DT</div>
-                    <div>
-                        <p class="font-label-md text-label-md text-primary">David Thompson</p>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant">London, ON</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between space-y-stack-md">
-                <div class="space-y-stack-sm">
-                    <div class="flex text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">
-                        <span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star_half</span>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface italic">"Replaced our entire furnace system with them. The installation crew was incredibly clean, respectful of our property, and walked us through the new smart thermostat setup."</p>
-                </div>
-                <div class="flex items-center space-x-stack-sm border-t border-surface-variant pt-stack-sm mt-auto">
-                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md">EL</div>
-                    <div>
-                        <p class="font-label-md text-label-md text-primary">Emily &amp; Mark Lewis</p>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant">London, ON</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between space-y-stack-md">
-                <div class="space-y-stack-sm">
-                    <div class="flex text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">
-                        <span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface italic">"I highly recommend their emergency service. Woke up to no heat in January. They arrived promptly, diagnosed the issue quickly, and had the part in their truck to fix it immediately."</p>
-                </div>
-                <div class="flex items-center space-x-stack-sm border-t border-surface-variant pt-stack-sm mt-auto">
-                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md">RP</div>
-                    <div>
-                        <p class="font-label-md text-label-md text-primary">Robert Patel</p>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant">London, ON</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between space-y-stack-md">
-                <div class="space-y-stack-sm">
-                    <div class="flex text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">
-                        <span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface italic">"Great experience from the first phone call to the final inspection. The office staff is friendly, and the technicians clearly know what they are doing. 5 stars."</p>
-                </div>
-                <div class="flex items-center space-x-stack-sm border-t border-surface-variant pt-stack-sm mt-auto">
-                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md">AM</div>
-                    <div>
-                        <p class="font-label-md text-label-md text-primary">Amanda Martinez</p>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant">London, ON</p>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-surface-container-lowest rounded-xl p-6 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between space-y-stack-md">
-                <div class="space-y-stack-sm">
-                    <div class="flex text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">
-                        <span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span><span class="material-symbols-outlined text-xl">star</span>
-                    </div>
-                    <p class="font-body-md text-body-md text-on-surface italic">"Installed a new heat pump for us. They took the time to explain the efficiency ratings and helped us qualify for some local rebates. Very knowledgeable team."</p>
-                </div>
-                <div class="flex items-center space-x-stack-sm border-t border-surface-variant pt-stack-sm mt-auto">
-                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-label-md">CW</div>
-                    <div>
-                        <p class="font-label-md text-label-md text-primary">Christopher White</p>
-                        <p class="font-label-sm text-label-sm text-on-surface-variant">London, ON</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- CTA -->
-        <div class="bg-primary-container rounded-xl p-12 text-center space-y-stack-lg shadow-level-2 relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary rounded-full opacity-20 blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary rounded-full opacity-20 blur-3xl pointer-events-none"></div>
-            <div class="space-y-stack-sm relative z-10">
-                <h3 class="font-headline-lg text-headline-lg text-on-primary">Ready for Exceptional Comfort?</h3>
-                <p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl mx-auto">
-                    Join hundreds of satisfied customers in London. Whether you need routine maintenance, an emergency repair, or a brand new system, we're here to help.
-                </p>
-            </div>
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-stack-md relative z-10">
-                <button class="bg-on-primary text-primary font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-surface-container-high transition-colors shadow-sm">
-                    Schedule Your Service
-                </button>
-                <button class="border-2 border-on-primary-container text-on-primary font-label-md text-label-md px-8 py-4 rounded-lg hover:bg-primary transition-colors">
-                    Leave a Review
-                </button>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-<!-- Footer -->
-<footer class="w-full bg-[#2C3E50] border-t border-slate-700">
-    <div class="max-w-[1280px] mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
-        <div class="flex flex-col gap-4">
-            <span class="text-xl font-bold text-white">Mike's HVAC</span>
-            <p class="text-sm text-slate-400 leading-relaxed">Bringing atmospheric clarity to London, Ontario. Reliable, professional, and always here when you need us.</p>
-        </div>
-        <div class="flex flex-col gap-3">
-            <h4 class="text-white font-bold mb-2">Services</h4>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#services">Furnace Installation</a>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#services">AC Installation</a>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#services">HVAC Repair</a>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#services">Emergency Service</a>
-        </div>
-        <div class="flex flex-col gap-3">
-            <h4 class="text-white font-bold mb-2">Company</h4>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#about">About Us</a>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#how-it-works">How It Works</a>
-            <a class="text-sm text-slate-400 hover:text-white hover:translate-x-1 transition-all inline-block" href="#testimonials">Testimonials</a>
-        </div>
-        <div class="flex flex-col gap-3">
-            <h4 class="text-white font-bold mb-2">Contact</h4>
-            <p class="text-sm text-slate-400">Phone: (598) 223-4827</p>
-            <p class="text-sm text-slate-400">Email: mikeshvac@email.com</p>
-            <p class="text-sm text-slate-400">123 Old Road, London, Ontario</p>
-        </div>
+      </div>
     </div>
-    <div class="border-t border-slate-700 py-6 text-center text-sm text-slate-500">
-        © 2024 Mike's HVAC Services. Licensed &amp; Insured.
-    </div>
-</footer>
+  </section>
 
-
-<!-- ===================== QUOTE MODAL ===================== -->
-<div id="quote-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 hidden">
-    <!-- Backdrop -->
-    <div id="modal-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-    <!-- Panel -->
-    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 z-10">
-        <button id="modal-close" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors">
-            <span class="material-symbols-outlined">close</span>
-        </button>
-        <!-- Default state -->
-        <div id="form-state">
-            <h2 class="text-2xl font-bold text-[#162839] mb-1">Get a Free Quote</h2>
-            <p class="text-slate-500 text-sm mb-6">We'll get back to you within 24 hours.</p>
-            <form id="quote-form" class="flex flex-col gap-4">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Name *</label>
-                        <input name="name" type="text" required placeholder="Jane Smith"
-                            class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#162839] transition-colors"/>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Phone</label>
-                        <input name="phone" type="tel" placeholder="(519) 555-0100"
-                            class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#162839] transition-colors"/>
-                    </div>
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Email *</label>
-                    <input name="email" type="email" required placeholder="jane@example.com"
-                        class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#162839] transition-colors"/>
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Service Needed</label>
-                    <select name="service"
-                        class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#162839] transition-colors bg-white">
-                        <option value="">Select a service…</option>
-                        <option>AC Installation</option>
-                        <option>Furnace Installation</option>
-                        <option>HVAC Repair</option>
-                        <option>Duct Cleaning</option>
-                        <option>Maintenance Plan</option>
-                        <option>Emergency Service</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Message</label>
-                    <textarea name="message" rows="3" placeholder="Describe your issue or project…"
-                        class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#162839] transition-colors resize-none"></textarea>
-                </div>
-                <div id="form-error" class="hidden text-red-600 text-sm"></div>
-                <button type="submit" id="submit-btn"
-                    class="mt-1 bg-[#162839] text-white rounded-full py-3 font-semibold text-sm hover:bg-[#2c3e50] transition-colors flex items-center justify-center gap-2">
-                    Send Request
-                </button>
-            </form>
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat-item reveal">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Mobile-Friendly</div>
         </div>
-        <!-- Success state -->
-        <div id="success-state" class="hidden text-center py-8">
-            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span class="material-symbols-outlined text-green-600 text-3xl" style="font-variation-settings:'FILL' 1;">check_circle</span>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-num">48hr</div>
+          <div class="stat-label">Average Response</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-num">$500</div>
+          <div class="stat-label">Starting Price</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-num">30-Day</div>
+          <div class="stat-label">Post-Launch Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="section-eyebrow reveal">About Us</p>
+          <h2 class="section-title reveal reveal-delay-1">Built for the Businesses That<br /><span class="gold">Keep Communities Alive</span></h2>
+          <p class="section-sub reveal reveal-delay-2">
+            We believe every local business — from the corner bakery to the neighborhood plumber — deserves a professional online presence without breaking the bank.
+          </p>
+          <p class="section-sub reveal reveal-delay-2" style="margin-top: 1rem;">
+            Our mission is simple: deliver clean, fast, and effective websites that help small business owners win online, at a price that respects their investment.
+          </p>
+          <div class="about-badge reveal reveal-delay-3">
+            <div class="about-avatar">NF</div>
+            <div class="about-badge-text">
+              <strong>Noah Fairweather — Founder &amp; Developer</strong>
+              <span>Passionate about helping small businesses grow their digital presence</span>
             </div>
-            <h3 class="text-xl font-bold text-[#162839] mb-2">Request Received!</h3>
-            <p class="text-slate-500 text-sm">Thanks! We'll be in touch within 24 hours.</p>
-            <button id="close-success" class="mt-6 bg-[#162839] text-white rounded-full px-8 py-2.5 text-sm font-semibold hover:bg-[#2c3e50] transition-colors">
-                Close
-            </button>
+          </div>
         </div>
+        <div class="about-visual reveal reveal-delay-1">
+          <div class="about-card-main">
+            <p style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">What We Stand For</p>
+            <div class="about-values">
+              <div class="about-value">
+                <div class="about-value-icon">✦</div>
+                <div class="about-value-text">
+                  <strong>Affordability First</strong>
+                  <p>Professional results shouldn't cost a fortune. Our pricing is built around small business budgets.</p>
+                </div>
+              </div>
+              <div class="about-value">
+                <div class="about-value-icon">✦</div>
+                <div class="about-value-text">
+                  <strong>No Fluff, Just Results</strong>
+                  <p>Every design decision is driven by your goals — more customers, more calls, more growth.</p>
+                </div>
+              </div>
+              <div class="about-value">
+                <div class="about-value-icon">✦</div>
+                <div class="about-value-text">
+                  <strong>Partnership Mindset</strong>
+                  <p>We're invested in your success, not just the launch. Real support from a real person.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  </section>
 
-<script>
-(function () {
-    const modal = document.getElementById('quote-modal');
-    const formState = document.getElementById('form-state');
-    const successState = document.getElementById('success-state');
-    const form = document.getElementById('quote-form');
-    const submitBtn = document.getElementById('submit-btn');
-    const formError = document.getElementById('form-error');
+  <section id="services">
+    <div class="container">
+      <div class="pricing-header" style="text-align:center;">
+        <p class="section-eyebrow reveal">Pricing</p>
+        <h2 class="section-title reveal reveal-delay-1">Simple, Transparent Pricing</h2>
+        <p class="section-sub reveal reveal-delay-2" style="margin:1rem auto 0;text-align:center;">No hidden fees. No confusing packages. Pick the plan that fits your business.</p>
+      </div>
 
-    function openModal() {
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-    function closeModal() {
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-        setTimeout(() => {
-            formState.classList.remove('hidden');
-            successState.classList.add('hidden');
-            form.reset();
-            formError.classList.add('hidden');
-        }, 200);
-    }
+      <div class="pricing-cards">
+        <div class="pricing-card reveal">
+          <p class="plan-name">Basic</p>
+          <div class="plan-price"><sup>$</sup>500</div>
+          <p class="plan-desc">Everything you need to establish your online presence and start getting found.</p>
+          <ul class="plan-features">
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Responsive one-page site
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Mobile-friendly design
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Contact form included
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Basic SEO setup
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              1 round of revisions
+            </li>
+          </ul>
+          <a href="#contact" class="btn-plan btn-plan-secondary">Get Started</a>
+        </div>
 
-    // Wire up every "Get a Free Quote" / "Schedule Service" button
-    document.querySelectorAll('button, a').forEach(el => {
-        const text = el.textContent.trim();
-        if (text === 'Get a Free Quote' || text === 'Schedule Your Service' || text === 'Schedule Service') {
-            el.addEventListener('click', e => { e.preventDefault(); openModal(); });
-        }
+        <div class="pricing-card featured reveal reveal-delay-1">
+          <div class="badge-recommended">★ Most Popular</div>
+          <p class="plan-name" style="color:var(--gold);">Premium</p>
+          <div class="plan-price" style="background:linear-gradient(120deg,var(--gold) 0%,var(--gold-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"><sup>$</sup>1,000</div>
+          <p class="plan-desc">The complete solution for businesses ready to make a serious online impact.</p>
+          <ul class="plan-features">
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Multi-page site (up to 5 pages)
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Custom design tailored to your brand
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Contact form + Google Maps integration
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Full SEO optimization
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              Social media links
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              3 rounds of revisions
+            </li>
+            <li>
+              <span class="check">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l2 2 4-4"/></svg>
+              </span>
+              30 days post-launch support
+            </li>
+          </ul>
+          <a href="#contact" class="btn-plan btn-plan-primary">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-glow">
+          <p class="section-eyebrow reveal">Get in Touch</p>
+          <h2 class="section-title reveal reveal-delay-1">Ready to Take Your Business Online?</h2>
+          <p class="section-sub reveal reveal-delay-2">Reach out directly — no pressure, no hard sell. Let's talk about what your business needs.</p>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <form class="cta-email-form" id="contactForm" onsubmit="handleSubmit(event)">
+            <input type="text" id="nameInput" placeholder="Your name" required />
+            <input type="email" id="emailInput" placeholder="Your email" required />
+            <textarea id="msgInput" placeholder="Tell me about your project..." rows="3" required></textarea>
+            <button type="submit">Send Message →</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            ✓ Opening your email app now…
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">
+            <img src="uploads/logo-transparent.png" alt="Tracklink" />
+            <span class="footer-logo-text">Tracklink</span>
+          </div>
+          <p class="footer-tagline">Connecting small businesses to the web.</p>
+        </div>
+        <p class="footer-copy">© 2026 Tracklink · Noah Fairweather · All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
     });
 
-    document.getElementById('modal-close').addEventListener('click', closeModal);
-    document.getElementById('modal-backdrop').addEventListener('click', closeModal);
-    document.getElementById('close-success').addEventListener('click', closeModal);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-    form.addEventListener('submit', async e => {
-        e.preventDefault();
-        formError.classList.add('hidden');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending…';
-
-        const payload = Object.fromEntries(new FormData(form));
-
-        try {
-            const res = await fetch('/api/quote', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            });
-            const data = await res.json();
-            if (data.ok) {
-                formState.classList.add('hidden');
-                successState.classList.remove('hidden');
-            } else {
-                formError.textContent = data.error || 'Something went wrong. Please try again.';
-                formError.classList.remove('hidden');
-            }
-        } catch {
-            formError.textContent = 'Network error. Please try again.';
-            formError.classList.remove('hidden');
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Request';
-        }
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
     });
-})();
-</script>
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    function checkReveals() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 40) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', checkReveals, { passive: true });
+    window.addEventListener('resize', checkReveals, { passive: true });
+    checkReveals();
+    setTimeout(checkReveals, 300);
+    setTimeout(checkReveals, 800);
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value;
+      const email = document.getElementById('emailInput').value;
+      const msg  = document.getElementById('msgInput').value;
+      const subject = encodeURIComponent('Website Inquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+      window.open('https://mail.google.com/mail/?view=cm&to=fairweathernoah@gmail.com&su=' + subject + '&body=' + body, '_blank');
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
 
 </body>
 </html>
