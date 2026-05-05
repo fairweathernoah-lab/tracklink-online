@@ -1,1078 +1,492 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tracklink — Web Design for Small Businesses</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    @font-face {
-      font-family: 'Geist';
-      src: url('https://cdn.vercel.com/font/geist-sans/Geist-Regular.woff2') format('woff2');
-      font-weight: 400; font-style: normal;
-    }
-    @font-face {
-      font-family: 'Geist';
-      src: url('https://cdn.vercel.com/font/geist-sans/Geist-Medium.woff2') format('woff2');
-      font-weight: 500; font-style: normal;
-    }
-    @font-face {
-      font-family: 'Geist';
-      src: url('https://cdn.vercel.com/font/geist-sans/Geist-SemiBold.woff2') format('woff2');
-      font-weight: 600; font-style: normal;
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrackLink — Web Design That Doesn't Smell Like AI</title>
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Space+Grotesk:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
 
-    :root {
-      --cream:      oklch(0.93 0.018 85);
-      --cream-mid:  oklch(0.90 0.020 85);
-      --cream-dark: oklch(0.86 0.022 85);
-      --gold:       oklch(0.68 0.16 72);
-      --gold-light: oklch(0.80 0.13 80);
-      --gold-pale:  oklch(0.93 0.06 82);
-      --ink:        oklch(0.15 0.02 245);
-      --ink-mid:    oklch(0.30 0.02 245);
-      --muted:      oklch(0.55 0.02 245);
-      --silver:     oklch(0.62 0.01 240);
-      --white:      #ffffff;
-      --blue-acc:   oklch(0.55 0.18 250);
-      --green-acc:  oklch(0.58 0.16 155);
-      --font-disp:  'DM Sans', sans-serif;
-      --font-body:  'Plus Jakarta Sans', sans-serif;
-      --radius:     20px;
-      --radius-sm:  12px;
-    }
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-cream": "#FAF7F2",
+          "surface-base": "#F4F1EA",
+          "surface-container": "#f1edec",
+          "surface-container-low": "#f7f3f1",
+          "surface-dim": "#ddd9d8",
+          "background": "#fdf8f7",
+          "on-surface-variant": "#4d4540",
+          "on-tertiary-container": "#838484",
+          "tertiary-fixed-dim": "#c6c6c6",
+          "text-main": "#1A1715",
+          "primary": "#000000",
+          "hairline": "rgba(26, 23, 21, 0.12)",
+          "outline": "#7e7570",
+          "weird-anchor": "#A39137",
+          "accent-brick": "#D44D26",
+        },
+        borderRadius: { DEFAULT: "0", lg: "0", xl: "0", full: "9999px" },
+        spacing: { gutter: "24px", "margin-safe": "32px", "section-tight": "20vh", unit: "4px" },
+        fontFamily: {
+          "caption-mono": ["Space Grotesk"],
+          "stat-numeric": ["Space Grotesk"],
+          "heading-lg": ["Newsreader"],
+          "display-xl": ["Newsreader"],
+          "subhead-bold": ["Work Sans"],
+          "body-main": ["Work Sans"],
+        },
+        fontSize: {
+          "caption-mono": ["13px", { lineHeight: "1.4", letterSpacing: "0.08em", fontWeight: "500" }],
+          "stat-numeric": ["56px", { lineHeight: "1", fontWeight: "700" }],
+          "heading-lg": ["clamp(40px, 6vw, 64px)", { lineHeight: "1.05", fontWeight: "400" }],
+          "display-xl": ["clamp(56px, 11vw, 128px)", { lineHeight: "0.95", letterSpacing: "-0.04em", fontWeight: "300" }],
+          "wordmark":   ["clamp(28px, 4vw, 44px)", { lineHeight: "1", letterSpacing: "-0.03em", fontWeight: "300" }],
+          "subhead-bold": ["22px", { lineHeight: "1.3", fontWeight: "700" }],
+          "body-main": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+        },
+      },
+    },
+  };
+</script>
 
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  ::selection { background-color: #D44D26; color: #fff; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FAF7F2; border-left: 1px solid rgba(26,23,21,0.12); }
+  ::-webkit-scrollbar-thumb { background: #1A1715; }
 
-    /* ── NOISE TEXTURE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-    }
+  .mech { transition: all 0.18s cubic-bezier(0.83, 0, 0.17, 1); }
+  .editorial-grid {
+    background-image: linear-gradient(to right, rgba(26,23,21,0.08) 1px, transparent 1px);
+    background-size: 50% 100%;
+    background-position: 24px 0;
+  }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; position: relative; }
+  /* Wordmark — locked size everywhere it appears */
+  .wordmark {
+    font-family: 'Newsreader', serif;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-transform: none;
+  }
 
-    /* ── SCROLL REVEAL ── */
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1); }
-    .reveal.visible { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
+  /* Massive footer wordmark */
+  .wordmark-mega {
+    font-family: 'Newsreader', serif;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    font-size: clamp(80px, 18vw, 240px);
+  }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 1rem 0;
-      transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;
-    }
-    nav.scrolled {
-      background: oklch(0.97 0.012 85 / 0.88);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 1px 0 oklch(0.85 0.02 85);
-    }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
-    .nav-logo img { height: 40px; filter: drop-shadow(0 2px 6px oklch(0.68 0.16 72 / 0.2)); }
-    .nav-logo-text {
-      font-family: var(--font-disp);
-      font-size: 1.3rem; font-weight: 800;
-      background: linear-gradient(120deg, var(--ink) 0%, var(--gold) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      padding-bottom: 0.1em;
-      filter: drop-shadow(0 0 8px oklch(0.68 0.18 72 / 0.45));
-    }
-    .nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
-    .nav-links a {
-      text-decoration: none; color: var(--ink-mid); font-size: 0.88rem; font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .btn-nav {
-      background: var(--ink); color: #fff !important; padding: 0.55rem 1.3rem;
-      border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 0 14px oklch(0.68 0.18 72 / 0.5), 0 2px 12px oklch(0.15 0.02 245 / 0.2);
-    }
-    .btn-nav:hover { background: var(--gold); transform: translateY(-1px); box-shadow: 0 0 24px oklch(0.68 0.18 72 / 0.7), 0 4px 20px oklch(0.68 0.16 72 / 0.4); }
-    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-    .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; }
+  /* Mobile nav */
+  .menu-open #mobile-menu { transform: translateY(0); opacity: 1; pointer-events: auto; }
 
-    /* ── HERO ── */
-    #home {
-      min-height: 100vh; display: flex; align-items: center;
-      padding: 100px 0 60px;
-      position: relative; overflow: hidden;
-      background: oklch(0.96 0.014 85);
-    }
-    .hero-blobs {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-    }
-    .blob {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.45;
-      animation: blob-drift 8s ease-in-out infinite alternate;
-    }
-    .blob-1 { width: 600px; height: 600px; background: var(--gold-pale); top: -100px; right: -100px; animation-delay: 0s; }
-    .blob-2 { width: 400px; height: 400px; background: oklch(0.88 0.10 200); bottom: -50px; left: -80px; animation-delay: 2s; }
-    .blob-3 { width: 300px; height: 300px; background: oklch(0.92 0.08 320); top: 40%; left: 30%; animation-delay: 4s; }
-    @keyframes blob-drift {
-      from { transform: scale(1) translateY(0); }
-      to { transform: scale(1.12) translateY(-30px); }
-    }
+  /* Fun: rotating sticker */
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .spin-slow { animation: spin-slow 16s linear infinite; transform-origin: center; }
+  .sticker text { font-family: 'Space Grotesk', monospace; font-size: 11px; letter-spacing: 0.18em; fill: #1A1715; }
 
-    .hero-inner {
-      display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; width: 100%;
-    }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1.2rem; padding: 0.35rem 0.9rem;
-      border: 1px solid oklch(0.68 0.16 72 / 0.35); border-radius: 100px;
-      background: oklch(0.68 0.16 72 / 0.08);
-    }
-    .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.25;
-      letter-spacing: -0.03em; margin-bottom: 1.4rem; text-wrap: balance;
-      padding-bottom: 0.08em;
-    }
-    .hero-title-big {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      display: block;
-    }
-    .hero-typed-wrap {
-      display: block;
-      height: 2.8rem;
-      overflow: hidden;
-    }
-    .line-gold {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      background: linear-gradient(120deg, oklch(0.68 0.20 48) 0%, oklch(0.72 0.18 62) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      display: inline-block;
-      padding-bottom: 0.2em;
-      line-height: 1.5;
-    }
-    .hero-sub {
-      font-size: 1.05rem; color: var(--muted); max-width: 440px; margin-bottom: 2.2rem; line-height: 1.75;
-    }
-    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--ink); color: #fff;
-      padding: 0.9rem 2rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      box-shadow: 0 4px 20px oklch(0.15 0.02 245 / 0.3);
-      position: relative;
-    }
-    .btn-primary::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--gold) 0%, oklch(0.62 0.18 55) 100%);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .btn-primary:hover::before { opacity: 1; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px oklch(0.68 0.16 72 / 0.4); }
-    .btn-primary span { position: relative; z-index: 1; }
-    .btn-primary svg { position: relative; z-index: 1; }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: transparent; color: var(--ink);
-      padding: 0.9rem 2rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
-      text-decoration: none; border: 1.5px solid oklch(0.80 0.02 85);
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--ink); background: oklch(0.15 0.02 245 / 0.05); transform: translateY(-2px); }
+  /* Fun: marquee */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { display: inline-flex; gap: 3rem; white-space: nowrap; animation: marquee 40s linear infinite; }
 
-    /* ── BROWSER MOCK ── */
-    .hero-visual { position: relative; }
-    .browser-mock {
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 30px 80px oklch(0.15 0.02 245 / 0.18), 0 0 0 1px oklch(0.85 0.02 85);
-      overflow: hidden;
-      transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
-      transition: transform 0.4s ease;
-      animation: float-mock 5s ease-in-out infinite;
-    }
-    .browser-mock:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
-    @keyframes float-mock {
-      0%, 100% { transform: perspective(1000px) rotateY(-5deg) rotateX(2deg) translateY(0); }
-      50% { transform: perspective(1000px) rotateY(-5deg) rotateX(2deg) translateY(-10px); }
-    }
-    .browser-bar {
-      background: oklch(0.94 0.01 85); padding: 0.7rem 1rem;
-      display: flex; align-items: center; gap: 0.8rem;
-      border-bottom: 1px solid oklch(0.88 0.02 85);
-    }
-    .browser-dots { display: flex; gap: 5px; }
-    .browser-dot {
-      width: 11px; height: 11px; border-radius: 50%;
-    }
-    .browser-dot:nth-child(1) { background: #ff5f57; }
-    .browser-dot:nth-child(2) { background: #ffbd2e; }
-    .browser-dot:nth-child(3) { background: #28c840; }
-    .browser-url {
-      flex: 1; background: #fff; border-radius: 6px; padding: 0.3rem 0.8rem;
-      font-size: 0.72rem; color: var(--muted); border: 1px solid oklch(0.88 0.02 85);
-      font-family: var(--font-body);
-    }
-    .browser-content { padding: 0; background: var(--white); }
+  /* Fun: blinking caret */
+  @keyframes blink { 50% { opacity: 0; } }
+  .blink { animation: blink 1s steps(1) infinite; }
 
-    /* Mock site inside browser */
-    .mock-hero {
-      background: linear-gradient(135deg, oklch(0.18 0.04 245) 0%, oklch(0.22 0.06 260) 100%);
-      padding: 1.8rem 1.5rem 1.5rem;
-      position: relative; overflow: hidden;
-    }
-    .mock-hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 60% 60% at 70% 50%, oklch(0.68 0.16 72 / 0.3) 0%, transparent 70%);
-    }
-    .mock-nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; position: relative; z-index: 1; }
-    .mock-logo-pill { width: 56px; height: 10px; background: oklch(0.68 0.16 72 / 0.8); border-radius: 5px; }
-    .mock-nav-links { display: flex; gap: 8px; }
-    .mock-nav-link { width: 28px; height: 6px; background: oklch(1 0 0 / 0.3); border-radius: 3px; }
-    .mock-nav-btn { width: 40px; height: 16px; background: var(--gold); border-radius: 4px; }
-    .mock-headline { position: relative; z-index: 1; }
-    .mock-h1-line { height: 12px; border-radius: 6px; background: #fff; margin-bottom: 8px; }
-    .mock-h1-line:nth-child(1) { width: 80%; }
-    .mock-h1-line:nth-child(2) { width: 65%; background: oklch(0.68 0.16 72 / 0.8); }
-    .mock-sub-line { height: 7px; border-radius: 4px; background: oklch(1 0 0 / 0.3); margin-bottom: 6px; }
-    .mock-sub-line:nth-child(1) { width: 90%; }
-    .mock-sub-line:nth-child(2) { width: 75%; }
-    .mock-cta-row { display: flex; gap: 8px; margin-top: 14px; }
-    .mock-cta { height: 22px; border-radius: 5px; }
-    .mock-cta:nth-child(1) { width: 70px; background: var(--gold); }
-    .mock-cta:nth-child(2) { width: 55px; background: oklch(1 0 0 / 0.2); }
+  /* Fun: pricing card lift */
+  .pricing-card { transition: transform 0.3s cubic-bezier(0.83,0,0.17,1), box-shadow 0.3s; }
+  .pricing-card:hover { transform: translateY(-6px); }
 
-    .mock-body { padding: 1rem 1.5rem; }
-    .mock-section-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-    .mock-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
-    .mock-card {
-      background: oklch(0.96 0.01 85); border-radius: 8px; padding: 10px 10px 12px;
-      border: 1px solid oklch(0.90 0.02 85);
-    }
-    .mock-card-icon { width: 20px; height: 20px; border-radius: 6px; margin-bottom: 6px; }
-    .mock-card-line { height: 6px; border-radius: 3px; background: oklch(0.82 0.02 85); margin-bottom: 4px; }
-    .mock-card-line:nth-child(2) { width: 90%; }
-    .mock-card-line:nth-child(3) { width: 70%; }
-    .mock-card-line:nth-child(4) { width: 55%; }
+  /* Fun: animated underline on header CTA */
+  .underline-grow { position: relative; }
+  .underline-grow::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.83,0,0.17,1); }
+  .underline-grow:hover::after { transform: scaleX(1); }
 
-    /* Typing cursor */
-    .type-cursor { display: inline-block; width: 3px; height: 1em; background: var(--gold); margin-left: 2px; vertical-align: middle; animation: blink 0.9s step-end infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-
-    /* Floating badges */
-    .float-badge {
-      position: absolute;
-      background: #fff;
-      border-radius: 14px;
-      padding: 0.65rem 1rem;
-      box-shadow: 0 8px 30px oklch(0.15 0.02 245 / 0.14);
-      display: flex; align-items: center; gap: 0.6rem;
-      font-size: 0.78rem; font-weight: 700;
-      animation: badge-float 3s ease-in-out infinite alternate;
-      border: 1px solid oklch(0.90 0.02 85);
-      white-space: nowrap;
-    }
-    @keyframes badge-float {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-8px); }
-    }
-    .float-badge-icon { font-size: 1.1rem; }
-    .float-badge.badge-top { top: -16px; right: 30px; animation-delay: 0s; }
-    .float-badge.badge-bottom { bottom: 20px; left: -10px; animation-delay: 1.5s; }
-    .badge-green { color: var(--green-acc); font-size: 0.7rem; font-weight: 600; }
-
-    /* ── STATS TICKER ── */
-    .stats-strip {
-      background: var(--ink); color: #fff; padding: 1rem 0; overflow: hidden;
-      position: relative;
-    }
-    .stats-ticker { display: flex; gap: 0; animation: ticker 20s linear infinite; width: max-content; }
-    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .ticker-item {
-      display: flex; align-items: center; gap: 0.6rem; padding: 0 2.5rem;
-      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em;
-      border-right: 1px solid oklch(1 0 0 / 0.12); white-space: nowrap;
-    }
-    .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-    .ticker-num { color: var(--gold-light); font-family: var(--font-disp); font-weight: 800; font-size: 1rem; text-shadow: 0 0 10px oklch(0.80 0.13 80 / 0.7); }
-
-    /* ── BENTO FEATURES ── */
-    #features { padding: 7rem 0; background: var(--cream); }
-    .features-header { max-width: 600px; margin-bottom: 3rem; }
-    .eyebrow {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.8rem;
-      filter: drop-shadow(0 0 6px oklch(0.68 0.18 72 / 0.5));
-    }
-    .section-title {
-      font-family: var(--font-disp);
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em;
-      line-height: 1.3; text-wrap: balance; color: var(--ink);
-      padding-bottom: 0.1em;
-    }
-    .section-sub { font-size: 1rem; color: var(--muted); margin-top: 0.9rem; line-height: 1.75; }
-
-    /* BENTO GRID */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-rows: auto;
-      gap: 1rem;
-    }
-    .bento {
-      background: #fff; border-radius: var(--radius); padding: 2rem;
-      border: 1px solid oklch(0.90 0.02 85);
-      transition: transform 0.25s cubic-bezier(.16,1,.3,1), box-shadow 0.25s;
-      position: relative;
-    }
-    .bento-mini-browser { overflow: hidden; }
-    .bento:hover { transform: translateY(-4px); box-shadow: 0 20px 50px oklch(0.15 0.02 245 / 0.1); }
-    .bento-1 { grid-column: span 7; }
-    .bento-2 { grid-column: span 5; }
-    .bento-3 { grid-column: span 4; }
-    .bento-4 { grid-column: span 4; }
-    .bento-5 { grid-column: span 4; }
-    .bento-6 { grid-column: span 5; }
-    .bento-7 { grid-column: span 7; }
-
-    .bento-accent { position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: var(--radius) var(--radius) 0 0; }
-    .accent-gold { background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%); }
-    .accent-blue { background: linear-gradient(90deg, var(--blue-acc) 0%, oklch(0.70 0.14 220) 100%); }
-    .accent-green { background: linear-gradient(90deg, var(--green-acc) 0%, oklch(0.72 0.12 165) 100%); }
-    .accent-purple { background: linear-gradient(90deg, oklch(0.55 0.18 295) 0%, oklch(0.70 0.14 310) 100%); }
-
-    .bento-icon {
-      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; margin-bottom: 1rem; flex-shrink: 0;
-    }
-    .icon-gold { background: oklch(0.68 0.16 72 / 0.12); color: var(--gold); }
-    .icon-blue { background: oklch(0.55 0.18 250 / 0.1); color: var(--blue-acc); }
-    .icon-green { background: oklch(0.58 0.16 155 / 0.1); color: var(--green-acc); }
-    .icon-purple { background: oklch(0.55 0.18 295 / 0.1); color: oklch(0.55 0.18 295); }
-
-    .bento-label {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 0.4rem;
-    }
-    .bento-title {
-      font-family: 'Geist', sans-serif; font-size: 1.2rem; font-weight: 700;
-      color: var(--ink); margin-bottom: 0.5rem; line-height: 1.35;
-      padding-bottom: 0.05em;
-    }
-    .bento-body { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
-
-    /* Bento 1 — big hero feature with mock */
-    .bento-1 { background: var(--ink); color: #fff; }
-    .bento-1 .bento-title { font-size: 1.6rem; color: #fff; margin-bottom: 0.8rem; }
-    .bento-1 .bento-body { color: oklch(0.75 0.01 240); font-size: 0.9rem; }
-    .bento-1-inner { display: flex; flex-direction: column; height: 100%; }
-    .bento-mini-browser {
-      margin-top: 1.5rem; background: oklch(0.18 0.04 245); border-radius: 10px; overflow: hidden;
-      border: 1px solid oklch(0.25 0.04 245); flex: 1;
-    }
-    .mini-browser-bar {
-      background: oklch(0.22 0.04 245); padding: 0.5rem 0.8rem;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .mini-dots { display: flex; gap: 4px; }
-    .mini-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .mini-dot:nth-child(1) { background: oklch(0.55 0.2 25); }
-    .mini-dot:nth-child(2) { background: oklch(0.7 0.18 70); }
-    .mini-dot:nth-child(3) { background: oklch(0.6 0.2 155); }
-    .mini-url { font-size: 0.65rem; color: oklch(0.5 0.01 240); background: oklch(0.15 0.03 245); padding: 0.18rem 0.6rem; border-radius: 4px; }
-    .mini-content { padding: 0.8rem; }
-    .mini-hero-mock { background: linear-gradient(135deg, oklch(0.22 0.06 260), oklch(0.28 0.04 240)); border-radius: 6px; padding: 0.8rem; margin-bottom: 0.6rem; }
-    .mini-line { height: 5px; border-radius: 3px; background: oklch(1 0 0 / 0.2); margin-bottom: 4px; }
-    .mini-line-gold { background: var(--gold); opacity: 0.7; }
-    .mini-cards-row { display: flex; gap: 5px; }
-    .mini-card { flex: 1; height: 40px; background: oklch(0.22 0.03 245); border-radius: 5px; }
-
-    /* Score animation in bento */
-    .score-ring-wrap { position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); }
-    .score-ring { width: 80px; height: 80px; }
-
-    /* Bento 5 — counter */
-    .counter-big {
-      font-family: var(--font-disp); font-size: 3rem; font-weight: 800;
-      color: var(--ink); line-height: 1; margin: 0.5rem 0;
-    }
-    .counter-big span { color: var(--gold); text-shadow: 0 0 12px oklch(0.68 0.18 72 / 0.6); }
-
-    /* Bento 6 — timeline */
-    .timeline { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-    .tl-step { display: flex; align-items: flex-start; gap: 0.8rem; }
-    .tl-dot-wrap { display: flex; flex-direction: column; align-items: center; }
-    .tl-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #fff; flex-shrink: 0; box-shadow: 0 0 10px oklch(0.68 0.18 72 / 0.55); }
-    .tl-line { width: 2px; flex: 1; background: oklch(0.88 0.02 85); min-height: 16px; }
-    .tl-text strong { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink); }
-    .tl-text p { font-size: 0.78rem; color: var(--muted); }
-
-    /* Tags */
-    .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .tag {
-      font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.75rem;
-      border-radius: 100px; border: 1px solid oklch(0.88 0.02 85); color: var(--muted);
-      background: var(--cream-mid);
-    }
-
-    /* ── ABOUT ── */
-    #about { background: var(--cream-mid); padding: 7rem 0; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-    .about-photo-wrap { position: relative; }
-    .about-photo-card {
-      background: linear-gradient(135deg, var(--ink) 0%, oklch(0.25 0.06 250) 100%);
-      border-radius: 24px; padding: 3rem 2.5rem; text-align: center;
-      box-shadow: 0 30px 70px oklch(0.15 0.02 245 / 0.2);
-    }
-    .about-initials {
-      width: 90px; height: 90px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-disp); font-size: 2.2rem; font-weight: 800; color: #fff;
-      margin: 0 auto 1.2rem; box-shadow: 0 8px 24px oklch(0.68 0.16 72 / 0.4);
-    }
-    .about-name { font-family: var(--font-disp); font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 0.3rem; padding-bottom: 0.1em; }
-    .about-title-tag { font-size: 0.82rem; color: oklch(0.7 0.01 240); margin-bottom: 1.5rem; }
-    .about-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .about-stat {
-      background: oklch(1 0 0 / 0.06); border: 1px solid oklch(1 0 0 / 0.1); border-radius: 12px;
-      padding: 0.8rem; text-align: center;
-    }
-    .about-stat-num { font-family: var(--font-disp); font-size: 1.5rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 10px oklch(0.68 0.18 72 / 0.6); }
-    .about-stat-label { font-size: 0.7rem; color: oklch(0.65 0.01 240); margin-top: 0.1rem; }
-    .about-float-badge {
-      position: absolute; bottom: -16px; right: -16px;
-      background: #fff; border-radius: 14px; padding: 0.75rem 1.1rem;
-      box-shadow: 0 8px 30px oklch(0.15 0.02 245 / 0.12);
-      display: flex; align-items: center; gap: 0.7rem;
-      border: 1px solid oklch(0.90 0.02 85);
-    }
-    .about-float-icon { width: 36px; height: 36px; background: oklch(0.68 0.16 72 / 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-    .about-float-text strong { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink); }
-    .about-float-text span { font-size: 0.75rem; color: var(--muted); }
-
-    .about-values { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
-    .about-value-item { display: flex; align-items: flex-start; gap: 1rem; }
-    .about-check { width: 24px; height: 24px; border-radius: 6px; background: oklch(0.68 0.16 72 / 0.12); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
-    .about-value-text strong { font-size: 0.92rem; font-weight: 700; display: block; }
-    .about-value-text p { font-size: 0.83rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.5; }
-
-    /* ── PRICING ── */
-    #pricing { padding: 7rem 0; background: var(--cream); }
-    .pricing-center { text-align: center; max-width: 560px; margin: 0 auto 3.5rem; }
-    .pricing-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 860px; margin: 0 auto; padding-top: 1.5rem; }
-    .pricing-card {
-      background: #fff; border: 1px solid oklch(0.90 0.02 85); border-radius: var(--radius);
-      padding: 2.5rem; display: flex; flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s;
-      position: relative;
-    }
-    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px oklch(0.15 0.02 245 / 0.1); }
-    .pricing-card.featured {
-      background: var(--ink); color: #fff;
-      border-color: transparent;
-      box-shadow: 0 20px 60px oklch(0.15 0.02 245 / 0.3);
-    }
-    .badge-recommended {
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-      color: #fff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em;
-      text-transform: uppercase; padding: 0.28rem 1.1rem; border-radius: 100px; white-space: nowrap;
-      box-shadow: 0 0 14px oklch(0.68 0.18 72 / 0.6), 0 2px 8px oklch(0.68 0.18 72 / 0.3);
-    }
-    .plan-name { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
-    .pricing-card.featured .plan-name { color: oklch(0.65 0.01 240); }
-    .plan-price { font-family: var(--font-disp); font-size: 3.2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-    .plan-price sup { font-size: 1.4rem; vertical-align: super; font-weight: 600; }
-    .plan-price-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid oklch(0.90 0.02 85); }
-    .pricing-card.featured .plan-price-note { color: oklch(0.55 0.01 240); border-color: oklch(1 0 0 / 0.1); }
-    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; flex: 1; margin-bottom: 2rem; }
-    .plan-features li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.88rem; color: var(--ink-mid); line-height: 1.4; }
-    .pricing-card.featured .plan-features li { color: oklch(0.82 0.01 240); }
-    .check-icon { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-    .pricing-card:not(.featured) .check-icon { background: oklch(0.68 0.16 72 / 0.1); color: var(--gold); }
-    .pricing-card.featured .check-icon { background: oklch(1 0 0 / 0.1); color: var(--gold-light); }
-    .btn-plan {
-      display: block; text-align: center; padding: 0.9rem; border-radius: 10px;
-      font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: all 0.2s;
-    }
-    .btn-plan-dark { background: var(--ink); color: #fff; }
-    .btn-plan-dark:hover { background: var(--gold); }
-    .btn-plan-gold {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-      color: #fff; box-shadow: 0 4px 20px oklch(0.68 0.16 72 / 0.35);
-    }
-    .btn-plan-gold:hover { box-shadow: 0 8px 30px oklch(0.68 0.16 72 / 0.5); transform: translateY(-1px); }
-
-    /* ── CONTACT ── */
-    #contact { padding: 7rem 0; background: var(--cream-mid); }
-    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-    .contact-form-box {
-      background: #fff; border-radius: var(--radius); padding: 2.5rem;
-      border: 1px solid oklch(0.90 0.02 85);
-      box-shadow: 0 20px 50px oklch(0.15 0.02 245 / 0.07);
-    }
-    .form-row { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-    .form-row label { font-size: 0.8rem; font-weight: 700; color: var(--ink-mid); letter-spacing: 0.03em; }
-    .form-row input, .form-row textarea {
-      padding: 0.8rem 1rem; border-radius: 10px; border: 1.5px solid oklch(0.88 0.02 85);
-      background: var(--cream); color: var(--ink); font-family: var(--font-body); font-size: 0.9rem;
-      outline: none; transition: border-color 0.2s, background 0.2s; resize: vertical;
-    }
-    .form-row input:focus, .form-row textarea:focus { border-color: var(--gold); background: #fff; }
-    .form-row input::placeholder, .form-row textarea::placeholder { color: var(--silver); }
-    .btn-submit {
-      width: 100%; background: var(--ink); color: #fff; border: none;
-      padding: 0.95rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
-      font-family: var(--font-body); cursor: pointer;
-      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 4px 16px oklch(0.15 0.02 245 / 0.2);
-    }
-    .btn-submit:hover { background: var(--gold); transform: translateY(-1px); box-shadow: 0 6px 24px oklch(0.68 0.16 72 / 0.35); }
-    .form-success {
-      display: none; background: oklch(0.58 0.16 155 / 0.08); border: 1px solid oklch(0.58 0.16 155 / 0.3);
-      border-radius: 10px; padding: 1rem 1.5rem; font-size: 0.9rem; color: var(--green-acc); font-weight: 600;
-      margin-top: 1rem;
-    }
-    .contact-info { padding-top: 1rem; }
-    .contact-email-card {
-      display: flex; align-items: center; gap: 1rem;
-      background: #fff; border: 1px solid oklch(0.90 0.02 85); border-radius: 14px;
-      padding: 1.2rem 1.5rem; text-decoration: none; color: var(--ink);
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; margin-top: 1.5rem;
-    }
-    .contact-email-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px oklch(0.68 0.16 72 / 0.15); }
-    .contact-icon-box { width: 44px; height: 44px; border-radius: 10px; background: oklch(0.68 0.16 72 / 0.1); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
-    .contact-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-    .contact-value { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
-    .trust-badges { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; }
-    .trust-badge {
-      display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem;
-      background: #fff; border: 1px solid oklch(0.90 0.02 85); border-radius: 100px;
-      font-size: 0.75rem; font-weight: 600; color: var(--ink-mid);
-    }
-    .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-acc); }
-
-    /* ── FOOTER ── */
-    footer { background: var(--ink); color: #fff; padding: 2.5rem 0; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
-    .footer-logo { display: flex; align-items: center; gap: 0.6rem; }
-    .footer-logo img { height: 30px; filter: drop-shadow(0 0 6px oklch(0.68 0.16 72 / 0.4)); }
-    .footer-logo-text { font-family: var(--font-disp); font-size: 1rem; font-weight: 800; color: #fff; }
-    .footer-tagline { font-size: 0.78rem; color: oklch(0.6 0.01 240); margin-top: 0.2rem; }
-    .footer-copy { font-size: 0.78rem; color: oklch(0.55 0.01 240); text-align: center; }
-    .footer-socials { display: flex; gap: 0.75rem; }
-    .social-link {
-      width: 36px; height: 36px; border-radius: 8px; border: 1px solid oklch(1 0 0 / 0.12);
-      display: flex; align-items: center; justify-content: center;
-      color: oklch(0.6 0.01 240); text-decoration: none;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .social-link:hover { border-color: var(--gold); color: var(--gold); background: oklch(0.68 0.16 72 / 0.08); }
-    .social-link svg { width: 15px; height: 15px; fill: currentColor; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .hero-sub { margin: 0 auto 2.2rem; }
-      .hero-ctas { justify-content: center; }
-      .hero-visual { display: none; }
-      .bento-1, .bento-2, .bento-3, .bento-4, .bento-5, .bento-6, .bento-7 { grid-column: span 12; }
-      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .pricing-cards { grid-template-columns: 1fr; max-width: 420px; }
-      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: oklch(0.97 0.012 85 / 0.97); flex-direction: column; gap: 0; padding: 1rem 0; border-bottom: 1px solid oklch(0.88 0.02 85); backdrop-filter: blur(16px); }
-      .nav-links.open { display: flex; }
-      .nav-links li { width: 100%; }
-      .nav-links a { display: block; padding: 0.75rem 2rem; }
-      .btn-nav { margin: 0.5rem 2rem; display: block; text-align: center; }
-      .nav-hamburger { display: flex; }
-      .footer-inner { flex-direction: column; text-align: center; align-items: center; }
-    }
-    @media (max-width: 600px) {
-      .bento-grid { gap: 0.75rem; }
-      .bento { padding: 1.5rem; }
-      .about-stats-grid { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+  /* Mock screen subtle drift */
+  @keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .float-y { animation: float-y 5s ease-in-out infinite; }
+</style>
 </head>
-<body>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="container">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">
-        <img src="uploads/logo-transparent.png" alt="Tracklink" />
-        <span class="nav-logo-text">Tracklink</span>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#features">What You Get</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#contact" class="btn-nav">Get Started</a></li>
-      </ul>
-      <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+<body class="bg-surface-cream text-text-main font-body-main antialiased flex flex-col min-h-screen">
+
+<!-- ─────────────── HEADER (single, sticky) ─────────────── -->
+<header class="bg-surface-cream border-b border-hairline sticky top-0 z-50">
+  <div class="flex justify-between items-center w-full px-gutter py-6">
+    <button id="menu-btn" aria-label="Menu" class="text-primary hover:text-accent-brick mech flex items-center justify-center p-2 -ml-2">
+      <span class="material-symbols-outlined" style="font-size:28px;">menu</span>
+    </button>
+    <a href="#top" class="wordmark text-primary" style="font-size: clamp(28px, 4vw, 40px);">TrackLink</a>
+    <a href="#book" class="font-caption-mono text-caption-mono uppercase border border-primary px-4 py-2 hover:bg-primary hover:text-surface-cream mech">
+      Book Now
+    </a>
+  </div>
+  <!-- Mobile nav drawer -->
+  <nav id="mobile-menu" class="absolute left-0 right-0 top-full bg-surface-cream border-b border-hairline px-gutter py-6 flex flex-col gap-4 transform -translate-y-2 opacity-0 pointer-events-none mech">
+    <a href="#mission" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">Mission Statement</a>
+    <a href="#pricing" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">Pricing</a>
+    <a href="#about" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">About</a>
+    <a href="#book" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">Book</a>
+  </nav>
+</header>
+
+<main id="top" class="flex-grow flex flex-col w-full">
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <section class="min-h-[80vh] flex flex-col justify-between px-gutter py-16 md:py-24 border-b border-hairline relative">
+    <div class="w-full max-w-[90%] md:max-w-5xl z-10">
+      <h1 class="font-heading-lg text-text-main break-words hyphens-auto" style="font-size: clamp(56px, 10vw, 116px); line-height: 1; letter-spacing: -0.02em; font-weight: 400;">
+        We build sites<br/>that fit you<span class="text-accent-brick">.</span>
+      </h1>
     </div>
-  </div>
-</nav>
 
-<!-- HERO -->
-<section id="home">
-  <div class="hero-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="hero-eyebrow">
-          <svg width="7" height="7" viewBox="0 0 7 7"><circle cx="3.5" cy="3.5" r="3.5" fill="currentColor"/></svg>
-          Web Design · Small Business Specialist
-        </div>
-        <h1 class="hero-title">
-          <span class="hero-title-big">Your Website,</span>
-          <span class="hero-typed-wrap"><span class="line-gold" id="typedLine">Built to Impress</span><span class="type-cursor" id="typeCursor"></span></span>
-        </h1>
-        <p class="hero-sub">
-          Affordable, high-quality websites for local small businesses. Get online fast, look incredible, and start winning customers.
+    <div class="mt-16 md:mt-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-12 z-10">
+      <div class="w-full md:w-[440px] flex flex-col gap-8">
+        <p class="font-body-main text-body-main text-on-surface-variant">
+          Thoughtful websites for small businesses. Built by hand, made to last, and designed to feel like you — not like everyone else.
         </p>
-        <div class="hero-ctas">
-          <a href="#pricing" class="btn-primary">
-            <span>See Plans & Pricing</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-          <a href="#features" class="btn-outline">What You Get →</a>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div style="position:relative;">
-          <div class="float-badge badge-top">
-            <span class="float-badge-icon">⚡</span>
-            <div><div style="font-size:0.78rem;font-weight:700;color:var(--ink);">Fast Delivery</div><div class="badge-green">Avg. 7–10 days</div></div>
-          </div>
-          <div class="browser-mock">
-            <div class="browser-bar">
-              <div class="browser-dots">
-                <div class="browser-dot"></div>
-                <div class="browser-dot"></div>
-                <div class="browser-dot"></div>
-              </div>
-              <div class="browser-url">🔒 yourcoolbusiness.com</div>
-            </div>
-            <div class="browser-content">
-              <div class="mock-hero">
-                <div class="mock-nav-bar">
-                  <div class="mock-logo-pill"></div>
-                  <div class="mock-nav-links">
-                    <div class="mock-nav-link"></div>
-                    <div class="mock-nav-link"></div>
-                    <div class="mock-nav-link"></div>
-                  </div>
-                  <div class="mock-nav-btn"></div>
-                </div>
-                <div class="mock-headline">
-                  <div class="mock-h1-line"></div>
-                  <div class="mock-h1-line"></div>
-                  <div class="mock-sub-line"></div>
-                  <div class="mock-sub-line"></div>
-                  <div class="mock-cta-row">
-                    <div class="mock-cta"></div>
-                    <div class="mock-cta"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="mock-body">
-                <div class="mock-section-label">Our Services</div>
-                <div class="mock-cards">
-                  <div class="mock-card"><div class="mock-card-icon" style="background:oklch(0.68 0.16 72 / 0.15);"></div><div class="mock-card-line"></div><div class="mock-card-line"></div><div class="mock-card-line"></div></div>
-                  <div class="mock-card"><div class="mock-card-icon" style="background:oklch(0.55 0.18 250 / 0.12);"></div><div class="mock-card-line"></div><div class="mock-card-line"></div><div class="mock-card-line"></div></div>
-                  <div class="mock-card"><div class="mock-card-icon" style="background:oklch(0.58 0.16 155 / 0.12);"></div><div class="mock-card-line"></div><div class="mock-card-line"></div><div class="mock-card-line"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="float-badge badge-bottom">
-            <span class="float-badge-icon">🌟</span>
-            <div><div style="font-size:0.78rem;font-weight:700;color:var(--ink);">Mobile Ready</div><div class="badge-green">All devices, always</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS TICKER -->
-<div class="stats-strip">
-  <div class="stats-ticker" id="ticker">
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Starting at</span><span class="ticker-num">$500</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Mobile Friendly</span><span class="ticker-num">100%</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Avg. Turnaround</span><span class="ticker-num">7–10 Days</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Post-Launch Support</span><span class="ticker-num">30 Days</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Based in</span><span class="ticker-num">Ontario 🇨🇦</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Response Time</span><span class="ticker-num">1 hr</span></div>
-    <!-- duplicate for seamless loop -->
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Starting at</span><span class="ticker-num">$500</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Mobile Friendly</span><span class="ticker-num">100%</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Avg. Turnaround</span><span class="ticker-num">7–10 Days</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Post-Launch Support</span><span class="ticker-num">30 Days</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Based in</span><span class="ticker-num">Ontario 🇨🇦</span></div>
-    <div class="ticker-item"><div class="ticker-dot"></div><span>Response Time</span><span class="ticker-num">1 hr</span></div>
-  </div>
-</div>
-
-<!-- BENTO FEATURES -->
-<section id="features">
-  <div class="container">
-    <div class="features-header reveal">
-      <p class="eyebrow">What You Get</p>
-      <h2 class="section-title">Everything a great website needs, nothing you don't</h2>
-      <p class="section-sub">Every Tracklink site is hand-crafted — not a template. Built fast, built right, built to convert.</p>
-    </div>
-
-    <div class="bento-grid">
-      <!-- Big feature -->
-      <div class="bento bento-1 reveal">
-        <div class="bento-1-inner">
-          <div>
-            <div class="bento-label" style="color:oklch(0.55 0.01 240)">Core Deliverable</div>
-            <div class="bento-title" style="font-size:1.5rem;">A website your customers will actually trust</div>
-            <div class="bento-body">Custom-designed to match your brand, fast-loading, and optimised to turn visitors into paying customers. No cookie-cutter templates — every pixel is intentional.</div>
-          </div>
-          <div class="bento-mini-browser">
-            <div class="mini-browser-bar">
-              <div class="mini-dots"><div class="mini-dot"></div><div class="mini-dot"></div><div class="mini-dot"></div></div>
-              <div class="mini-url">yourbusiness.com</div>
-            </div>
-            <div class="mini-content">
-              <div class="mini-hero-mock">
-                <div class="mini-line" style="width:70%"></div>
-                <div class="mini-line mini-line-gold" style="width:55%"></div>
-                <div class="mini-line" style="width:80%;opacity:0.12"></div>
-              </div>
-              <div class="mini-cards-row">
-                <div class="mini-card"></div>
-                <div class="mini-card"></div>
-                <div class="mini-card"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile friendly -->
-      <div class="bento bento-2 reveal reveal-delay-1" style="background:var(--gold-pale);">
-        <div class="bento-accent accent-gold"></div>
-        <div class="bento-icon icon-gold">📱</div>
-        <div class="bento-label">Mobile First</div>
-        <div class="bento-title">Looks great on every screen</div>
-        <div class="bento-body" style="font-size:1.3rem;line-height:1.65;">From phones to big desktops — your site is fully responsive and tested across all devices. Your customers browse on mobile; your site will be ready.</div>
-      </div>
-
-      <!-- SEO -->
-      <div class="bento bento-3 reveal">
-        <div class="bento-accent accent-green"></div>
-        <div class="bento-icon icon-green">🔍</div>
-        <div class="bento-label">Search Visibility</div>
-        <div class="bento-title">Built to be found on Google</div>
-        <div class="bento-body">SEO best practices baked in from day one — fast load times, semantic markup, meta tags, and local search optimisation.</div>
-      </div>
-
-      <!-- Speed -->
-      <div class="bento bento-4 reveal reveal-delay-1" style="background:var(--ink);">
-        <div class="bento-icon" style="background:oklch(0.68 0.16 72 / 0.15);color:var(--gold);">⚡</div>
-        <div class="bento-label" style="color:oklch(0.55 0.01 240)">Performance</div>
-        <div class="bento-title" style="color:#fff;font-size:1.1rem;">Lightning fast load times</div>
-        <div class="bento-body" style="color:oklch(0.65 0.01 240);font-size:0.83rem;">Clean code, compressed assets, and optimised delivery — so visitors never bounce before your page loads.</div>
-      </div>
-
-      <!-- Counter -->
-      <div class="bento bento-5 reveal reveal-delay-2">
-        <div class="bento-label">Turnaround</div>
-        <div class="counter-big"><span id="counter1">7</span>–<span id="counter2">10</span></div>
-        <div style="font-size:1rem;font-weight:700;color:var(--muted);margin-bottom:0.5rem;">Day Delivery</div>
-        <div class="bento-body">From first call to live website in under two weeks. Perfect for businesses that need to move fast.</div>
-      </div>
-
-      <!-- Timeline / Process -->
-      <div class="bento bento-6 reveal reveal-delay-1">
-        <div class="bento-accent accent-blue"></div>
-        <div class="bento-icon icon-blue">🗺️</div>
-        <div class="bento-label">The Process</div>
-        <div class="bento-title">Simple, clear, friendly</div>
-        <div class="timeline">
-          <div class="tl-step">
-            <div class="tl-dot-wrap"><div class="tl-dot">1</div><div class="tl-line"></div></div>
-            <div class="tl-text"><strong>Discovery Call</strong><p>We learn your goals, brand, and audience</p></div>
-          </div>
-          <div class="tl-step">
-            <div class="tl-dot-wrap"><div class="tl-dot">2</div><div class="tl-line"></div></div>
-            <div class="tl-text"><strong>Design & Build</strong><p>First draft delivered in 3–5 days</p></div>
-          </div>
-          <div class="tl-step">
-            <div class="tl-dot-wrap"><div class="tl-dot">3</div></div>
-            <div class="tl-text"><strong>Launch</strong><p>Revisions, polish, then we go live!</p></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Support -->
-      <div class="bento bento-7 reveal" style="background: linear-gradient(135deg, oklch(0.93 0.06 82) 0%, oklch(0.96 0.04 75) 100%);">
-        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
-          <div style="flex:1;min-width:200px;">
-            <div class="bento-label">After Launch</div>
-            <div class="bento-title" style="padding-bottom:0.15em;line-height:1.4;"><span style="font-family:'DM Sans',sans-serif;">30</span> days of free support included</div>
-            <div class="bento-body" style="font-size:1.25rem;line-height:1.6;">Need to tweak copy, swap an image, or fix something after launch? I've got you covered for a full month — free. Because a website is a relationship, not a transaction.</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:0.75rem;flex-shrink:0;">
-            <div style="display:flex;align-items:center;gap:0.6rem;background:#fff;border-radius:10px;padding:0.65rem 1rem;box-shadow:0 4px 14px oklch(0.68 0.16 72 / 0.15);">
-              <span style="font-size:1.1rem;">✅</span><span style="font-size:0.82rem;font-weight:700;">Copy edits</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:0.6rem;background:#fff;border-radius:10px;padding:0.65rem 1rem;box-shadow:0 4px 14px oklch(0.68 0.16 72 / 0.15);">
-              <span style="font-size:1.1rem;">✅</span><span style="font-size:0.82rem;font-weight:700;">Image swaps</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:0.6rem;background:#fff;border-radius:10px;padding:0.65rem 1rem;box-shadow:0 4px 14px oklch(0.68 0.16 72 / 0.15);">
-              <span style="font-size:1.1rem;">✅</span><span style="font-size:0.82rem;font-weight:700;">Bug fixes</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-photo-wrap reveal">
-        <div class="about-photo-card">
-          <div class="about-initials">NF</div>
-          <div class="about-name">Noah Fairweather</div>
-          <div class="about-title-tag">Founder & Web Designer · Ontario, Canada</div>
-          <div class="about-stats-grid">
-            <div class="about-stat"><div class="about-stat-num">$500</div><div class="about-stat-label">Starting price</div></div>
-            <div class="about-stat"><div class="about-stat-num">1hr</div><div class="about-stat-label">Response time</div></div>
-            <div class="about-stat"><div class="about-stat-num">7–10</div><div class="about-stat-label">Day delivery</div></div>
-            <div class="about-stat"><div class="about-stat-num">30d</div><div class="about-stat-label">Free support</div></div>
-          </div>
-        </div>
-        <div class="about-float-badge">
-          <div class="about-float-icon">🇨🇦</div>
-          <div class="about-float-text"><strong>Based in Ontario</strong><span>Serving businesses across Canada</span></div>
-        </div>
-      </div>
-
-      <div class="reveal reveal-delay-1">
-        <p class="eyebrow">About Tracklink</p>
-        <h2 class="section-title">Built for the businesses that keep communities alive</h2>
-        <p class="section-sub" style="margin-top:1rem;">
-          I believe every local business — from the corner café to the neighbourhood plumber — deserves a professional online presence without breaking the bank. Tracklink makes that possible.
-        </p>
-        <ul class="about-values">
-          <li class="about-value-item">
-            <div class="about-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
-            <div class="about-value-text"><strong>Affordability First</strong><p>Professional results at a price that respects your investment — no agency markup, no hidden fees.</p></div>
-          </li>
-          <li class="about-value-item">
-            <div class="about-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
-            <div class="about-value-text"><strong>No Fluff, Just Results</strong><p>Every design choice is driven by your goals — more customers, more calls, more growth.</p></div>
-          </li>
-          <li class="about-value-item">
-            <div class="about-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg></div>
-            <div class="about-value-text"><strong>Real Person, Real Support</strong><p>You'll always be talking to me — not a ticket system. Fast responses, real help.</p></div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="container">
-    <div class="pricing-center reveal">
-      <p class="eyebrow">Pricing</p>
-      <h2 class="section-title">Simple, transparent pricing</h2>
-      <p class="section-sub">No hidden fees. No confusing packages. Pick the plan that fits your business — and let's build something great.</p>
-    </div>
-    <div class="pricing-cards">
-      <div class="pricing-card reveal">
-        <p class="plan-name">Basic</p>
-        <div class="plan-price"><sup>$</sup>500</div>
-        <p class="plan-price-note">One-time · Perfect for getting started</p>
-        <ul class="plan-features">
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Responsive one-page site</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Mobile-friendly design</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Contact form included</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Basic SEO setup</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>1 round of revisions</li>
-        </ul>
-        <a href="#contact" class="btn-plan btn-plan-dark">Get Started</a>
-      </div>
-      <div class="pricing-card featured reveal reveal-delay-1">
-        <div class="badge-recommended">★ Most Popular</div>
-        <p class="plan-name">Premium</p>
-        <div class="plan-price" style="background:linear-gradient(120deg,var(--gold) 0%,var(--gold-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-bottom:0.12em;filter:drop-shadow(0 0 8px oklch(0.68 0.18 72 / 0.5));"><sup>$</sup>1,000</div>
-        <p class="plan-price-note">One-time · The complete package</p>
-        <ul class="plan-features">
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Multi-page site (up to 5 pages)</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Custom design tailored to your brand</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Contact form + Google Maps</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Full SEO optimisation</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>Social media links</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>3 rounds of revisions</li>
-          <li><span class="check-icon"><svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5l2 2 4-4"/></svg></span>30 days post-launch support</li>
-        </ul>
-        <a href="#contact" class="btn-plan btn-plan-gold">Get Started</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div class="contact-info reveal">
-        <p class="eyebrow">Get in Touch</p>
-        <h2 class="section-title">Let's build something great together</h2>
-        <p class="section-sub" style="margin-top:1rem;">No sales pressure, no obligation. Just a real conversation about what your business needs online.</p>
-        <a href="mailto:fairweathernoah@gmail.com" class="contact-email-card">
-          <div class="contact-icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Email directly</div>
-            <div class="contact-value" style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;letter-spacing:0.01em;">fairweathernoah@gmail.com</div>
-          </div>
+        <a href="#book" class="inline-flex items-center justify-center bg-weird-anchor text-surface-cream font-caption-mono text-caption-mono uppercase px-8 py-5 border-2 border-transparent hover:border-text-main hover:bg-transparent hover:text-text-main mech w-full md:w-auto cursor-crosshair">
+          Start a Project →
         </a>
-        <div class="trust-badges">
-          <div class="trust-badge"><div class="trust-dot"></div>Fast response</div>
-          <div class="trust-badge"><div class="trust-dot"></div>No obligation</div>
-          <div class="trust-badge"><div class="trust-dot"></div>Ontario-based</div>
-          <div class="trust-badge"><div class="trust-dot"></div>Friendly human</div>
+      </div>
+      <div class="hidden md:block w-[400px] h-[340px] border border-hairline relative bg-surface-container-low overflow-hidden float-y">
+        <!-- Mock browser chrome -->
+        <div class="flex items-center gap-1.5 px-3 py-2 border-b border-hairline bg-surface-cream">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-brick/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-weird-anchor/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/30"></span>
+          <span class="font-caption-mono text-[10px] text-on-surface-variant ml-3">tracklink.online</span>
+        </div>
+        <!-- Mock website content -->
+        <div class="p-5 flex flex-col gap-4">
+          <div class="flex justify-between items-center">
+            <div class="h-3 w-20 bg-primary"></div>
+            <div class="flex gap-2"><div class="h-2 w-8 bg-on-surface-variant/30"></div><div class="h-2 w-8 bg-on-surface-variant/30"></div><div class="h-2 w-8 bg-accent-brick/60"></div></div>
+          </div>
+          <div class="h-5 w-3/4 bg-primary mt-2"></div>
+          <div class="h-3 w-1/2 bg-on-surface-variant/40"></div>
+          <div class="h-2 w-5/6 bg-on-surface-variant/30"></div>
+          <div class="h-2 w-2/3 bg-on-surface-variant/30"></div>
+          <div class="grid grid-cols-3 gap-2 mt-2">
+            <div class="h-20 bg-surface-dim border border-hairline"></div>
+            <div class="h-20 bg-accent-brick/30 border border-hairline"></div>
+            <div class="h-20 bg-weird-anchor/30 border border-hairline"></div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="h-7 w-28 bg-weird-anchor"></div>
+            <div class="h-2 w-20 bg-on-surface-variant/30"></div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="contact-form-box reveal reveal-delay-1">
-        <form id="contactForm" onsubmit="handleSubmit(event)">
-          <div style="font-family:var(--font-disp);font-size:1.15rem;font-weight:800;color:var(--ink);margin-bottom:1.5rem;">Send a message</div>
-          <div class="form-row"><label>Your name</label><input type="text" id="nameInput" placeholder="e.g. Jane Smith" required /></div>
-          <div class="form-row"><label>Your email</label><input type="email" id="emailInput" placeholder="jane@yourbusiness.com" required /></div>
-          <div class="form-row"><label>Tell me about your project</label><textarea id="msgInput" rows="4" placeholder="What does your business do? What are you hoping the website will achieve?" required></textarea></div>
-          <button type="submit" class="btn-submit">Send Message →</button>
-        </form>
-        <div class="form-success" id="formSuccess">✓ Opening your email — we'll be in touch soon!</div>
-      </div>
+  <!-- ─────────────── TONAL BAND ─────────────── -->
+  <section class="min-h-[320px] border-b border-hairline bg-surface-container flex items-center justify-center px-gutter relative overflow-hidden py-16">
+    <div class="absolute inset-0">
+      <img alt="Concrete architecture" class="w-full h-full object-cover grayscale opacity-30 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0Ne_f79hEyxyoSSp6cgTalm7AdYhmEQUOyS8IhdpFwPeyDrT-4wg2fD1L9a5IRq4i__NI3L6V7hw_kYlC_xRbl1I22vUXo7ZqmSocoKZtwZ6HsVAMcEE9zflL4rqfX1pv9I5crMDR20Xe04iSNWRKCD7AMg9HltiG4mc8vLJdlkVKsbcENIbzB5HMeMRGVjYv2T8IsugFBv59eEWLG0Bdvo16Dc-kK9_Ge1v_XNn3dBsxh670ma6mmN8icBkLq-6L_O-3eYO_zDQ"/>
+    </div>
+    <div class="z-10 border border-hairline bg-surface-cream p-8 max-w-lg">
+      <h3 class="font-subhead-bold text-subhead-bold text-text-main mb-4">How We Work</h3>
+      <p class="font-body-main text-body-main text-on-surface-variant">
+        Every site we make starts with a real conversation. We learn about you, sketch by hand, then build something that fits your business — not a template gallery.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────── MARQUEE ─────────────── -->
+  <div class="overflow-hidden border-b border-hairline bg-primary text-surface-cream py-5">
+    <div class="marquee-track font-caption-mono text-caption-mono uppercase tracking-widest">
+      <span>Made by hand ✱</span><span>Built to last ✱</span><span>Yours to keep ✱</span><span>One project at a time ✱</span><span>London, Ontario ✱</span><span>Made by hand ✱</span><span>Built to last ✱</span><span>Yours to keep ✱</span><span>One project at a time ✱</span><span>London, Ontario ✱</span>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo">
-          <img src="uploads/logo-transparent.png" alt="Tracklink" />
-          <span class="footer-logo-text">Tracklink</span>
-        </div>
-        <p class="footer-tagline">Connecting small businesses to the web.</p>
+  <!-- ─────────────── MISSION STATEMENT (the case for craft) ─────────────── -->
+  <section id="mission" class="px-gutter pt-section-tight pb-16 border-b border-hairline relative">
+    <div class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-heading-lg text-heading-lg text-primary tracking-tighter break-words">
+        Mission<br/><span class="text-accent-brick italic pr-2">Statement</span>
+      </h2>
+    </div>
+  </section>
+
+  <section class="px-gutter py-24 flex flex-col gap-8 border-b border-hairline">
+    <h3 class="font-heading-lg text-3xl md:text-4xl leading-[1.1] text-primary max-w-2xl">
+      A lot of websites today look the same. We'd rather make something that looks like you.
+    </h3>
+    <div class="flex flex-col gap-6 font-body-main text-body-main text-on-surface-variant max-w-xl border-l-2 border-weird-anchor pl-6">
+      <p>TrackLink is a small studio that builds websites for small businesses. We take time with each project, listen carefully, and design with care.</p>
+      <p>The result is a site that feels personal, runs cleanly, and is genuinely yours — not a template, not a subscription, not a placeholder for what you really wanted.</p>
+    </div>
+  </section>
+
+  <section class="w-full border-b border-hairline relative">
+    <div class="w-full h-[420px] md:h-[530px] bg-surface-dim relative overflow-hidden grayscale contrast-125">
+      <img alt="Workshop" class="w-full h-full object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFvebNbjSc8El6MnBMuhGAK81j0lKTqQi63BlX-4o0nkF0hSP7ql6VYrx2TMXgu2PfGvwXVckJQMgAo_BpXMv6IkuWUR8QGZ9JFUrQVQPS9MpL7yxQvsIbl4adP2DNIhQABponat6Mp3l8KWS0aX3LQGWFHQv1g4Fw40JioysibADYgxOLymzRuqY_f7_4kRU_NvI42mdAnrfAAPqyud0AJdBBwKu3u_kpluh0bxKm-T4xowWZ8c7SCZm86Rk8fy7MXRtGf2q3hM8"/>
+    </div>
+    <div class="px-gutter py-4 flex justify-between items-start bg-surface-base border-t border-hairline">
+      <span class="font-caption-mono text-caption-mono italic text-on-surface-variant">A workspace, mid-project.</span>
+    </div>
+  </section>
+
+  <section class="px-gutter py-24 flex flex-col gap-12 border-b border-hairline">
+    <div class="border border-primary bg-primary p-8 relative max-w-3xl">
+      <div class="absolute -top-3 -left-3 bg-accent-brick text-white font-caption-mono text-[12px] px-2 py-1 uppercase tracking-wider">
+        What We Believe
       </div>
-      <p class="footer-copy">© 2026 Tracklink · Noah Fairweather · All rights reserved.</p>
-      <div class="footer-socials">
-        <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-        <a href="#" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-        <a href="#" class="social-link" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <h4 class="font-heading-lg text-2xl md:text-3xl leading-[1.1] text-surface-cream mb-4">
+        Make it personal.
+      </h4>
+      <p class="font-body-main text-body-main text-tertiary-fixed-dim">
+        A good website should feel a little bit like the people behind it. We take the time to understand your business, then make small, careful choices in type, color, and layout that add up to something that feels honest — and unmistakably yours.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────── PRICING ─────────────── -->
+  <section id="pricing" class="px-gutter pt-section-tight pb-16 border-b border-hairline flex flex-col gap-8">
+    <h2 class="font-heading-lg text-heading-lg text-primary uppercase max-w-4xl break-words hyphens-auto">
+      Pay Once.<br/>Own It.
+    </h2>
+    <div class="flex flex-col gap-4 max-w-xl md:pl-[30%]">
+      <p class="font-body-main text-body-main text-on-surface-variant">
+        No monthly fees. No surprise renewals. You pay once, and the site is yours to keep — plus a custom domain and a friendly amount of support to get you started.
+      </p>
+      <span class="font-caption-mono text-caption-mono italic text-accent-brick border-l-2 border-accent-brick pl-4 py-1">
+        Pick the option that fits.
+      </span>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 w-full border-b border-hairline">
+    <article class="pricing-card p-gutter border-b md:border-b-0 md:border-r border-hairline flex flex-col gap-12 bg-surface-cream py-16">
+      <header class="flex flex-col gap-4">
+        <span class="font-caption-mono text-caption-mono italic text-on-surface-variant flex items-center gap-2">
+          <span class="w-4 h-px bg-primary block"></span> ESSENTIAL
+        </span>
+        <h3 class="font-heading-lg text-heading-lg text-primary uppercase">The Standard</h3>
+      </header>
+      <div class="font-stat-numeric text-stat-numeric text-primary leading-none flex items-start gap-1">
+        <span class="text-3xl mt-1">$</span>500
+      </div>
+      <div class="flex flex-col gap-6 mt-auto">
+        <div class="border-t border-hairline pt-6">
+          <ul class="flex flex-col gap-4 font-body-main text-body-main text-primary">
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-accent-brick mt-1">check_box</span><span>A complete, hand-built site</span></li>
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-accent-brick mt-1">check_box</span><span>Connections to the tools you already use</span></li>
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-accent-brick mt-1">check_box</span><span>30 days of friendly support after launch</span></li>
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-accent-brick mt-1">check_box</span><span>Custom domain included</span></li>
+          </ul>
+        </div>
+        <a href="#book" class="w-full border-2 border-primary py-4 px-6 font-subhead-bold text-subhead-bold text-primary hover:bg-weird-anchor hover:border-weird-anchor hover:text-white mech flex justify-between items-center group">
+          <span class="uppercase tracking-wide">Select Standard</span>
+          <span class="material-symbols-outlined group-hover:translate-x-2 mech">arrow_forward</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="pricing-card p-gutter flex flex-col gap-12 bg-primary text-surface-cream py-16 relative">
+      <!-- Most Popular flag -->
+      <div class="absolute -top-px right-0 bg-accent-brick text-white font-caption-mono text-caption-mono uppercase tracking-widest px-4 py-2">
+        Most Popular
+      </div>
+      <header class="flex flex-col gap-4">
+        <span class="font-caption-mono text-caption-mono italic text-tertiary-fixed-dim flex items-center gap-2">
+          <span class="w-4 h-px bg-surface-cream block"></span> COMPLETE
+        </span>
+        <h3 class="font-heading-lg text-heading-lg text-surface-cream uppercase">The Premium</h3>
+      </header>
+      <div class="font-stat-numeric text-stat-numeric text-surface-cream leading-none flex items-start gap-1">
+        <span class="text-3xl mt-1 text-weird-anchor">$</span>1,000
+      </div>
+      <div class="flex flex-col gap-6 mt-auto">
+        <div class="border-t border-[#333] pt-6">
+          <ul class="flex flex-col gap-4 font-body-main text-body-main text-surface-cream">
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">stars</span><span>Everything in Standard, with extra polish</span></li>
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">api</span><span>Custom features and tailored integrations</span></li>
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">support_agent</span><span>A full year of priority support</span></li>
+            <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">stars</span><span>Custom domain included</span></li>
+          </ul>
+        </div>
+        <a href="#book" class="w-full bg-weird-anchor border-2 border-weird-anchor py-4 px-6 font-subhead-bold text-subhead-bold text-white hover:bg-transparent hover:text-weird-anchor mech flex justify-between items-center group">
+          <span class="uppercase tracking-wide">Select Premium</span>
+          <span class="material-symbols-outlined group-hover:translate-x-2 mech">arrow_forward</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ─────────────── ABOUT ─────────────── -->
+  <section id="about" class="px-gutter pt-section-tight pb-24 border-b border-hairline relative">
+    <div class="flex flex-col gap-10 max-w-4xl">
+      <div class="border-b border-hairline pb-8">
+        <h2 class="font-heading-lg text-heading-lg text-primary break-words">
+          Noah<br/>Fairweather
+        </h2>
+      </div>
+      <div class="flex flex-col gap-8 sm:pl-[20%]">
+        <p class="font-subhead-bold text-subhead-bold text-primary">
+          I'm Noah. I'm picky, and your site will be better for it.
+        </p>
+        <div class="flex flex-col gap-5 font-body-main text-body-main text-on-surface-variant max-w-xl">
+          <p>
+            I started TrackLink out of a small apartment in London because I was tired of watching small businesses get handed cookie‑cutter sites with monthly fees, slow load times, and zero personality. I knew we could do better — a lot better — so I sat down and started building.
+          </p>
+          <p>
+            I do every part of this myself: the design, the type, the code, the emails. No interns, no outsourcing, no "design partners." If you have an opinion about your site, I want to hear it. If you don't, I have plenty.
+          </p>
+          <p>
+            Outside of work, I love spending time with my friends, walking around London, watching sports with my Dad, and trying out new restaurants downtown.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-4">
+          <span class="font-caption-mono text-caption-mono uppercase border border-hairline px-3 py-1">London, ON</span>
+          <span class="font-caption-mono text-caption-mono uppercase border border-hairline px-3 py-1">Est. 2019</span>
+          <span class="font-caption-mono text-caption-mono uppercase border border-hairline px-3 py-1">One human</span>
+          <span class="font-caption-mono text-caption-mono uppercase border border-hairline px-3 py-1 bg-accent-brick text-white border-accent-brick">Available</span>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- ─────────────── BOOK ─────────────── -->
+  <section id="book" class="px-gutter pt-section-tight pb-24 border-b border-hairline">
+    <div class="flex flex-col gap-8 border-b border-hairline pb-12">
+      <h2 class="font-heading-lg text-heading-lg text-primary">Say Hello<span class="text-accent-brick blink">_</span></h2>
+      <div class="flex flex-col gap-2 border-l border-hairline pl-4 ml-2 max-w-xl">
+        <p class="font-body-main text-body-main text-on-surface-variant">
+          Tell me what you're working on. This form goes straight to my inbox at
+          <a class="text-accent-brick hover:bg-accent-brick hover:text-white mech px-1 border-b border-hairline" href="mailto:fairweathernoah@gmail.com">fairweathernoah@gmail.com</a>.
+        </p>
+        <span class="font-caption-mono text-caption-mono italic text-accent-brick">I usually reply within a day.</span>
+      </div>
+    </div>
+
+    <form id="booking-form" action="https://formspree.io/f/xykojjzn" method="POST" class="flex flex-col gap-10 w-full max-w-2xl pt-12">
+      <div class="flex flex-col gap-3">
+        <label class="font-caption-mono text-caption-mono italic text-on-surface-variant uppercase" for="name">Your Name</label>
+        <input class="bg-transparent border border-hairline px-4 py-5 font-body-main text-body-main text-primary focus:outline-none focus:border-accent-brick border-b-2 focus:border-b-accent-brick mech placeholder-on-tertiary-container" id="name" name="name" placeholder="What should I call you?" required type="text"/>
+      </div>
+      <div class="flex flex-col gap-3">
+        <label class="font-caption-mono text-caption-mono italic text-on-surface-variant uppercase" for="email">Your Email</label>
+        <input class="bg-transparent border border-hairline px-4 py-5 font-body-main text-body-main text-primary focus:outline-none focus:border-accent-brick border-b-2 focus:border-b-accent-brick mech placeholder-on-tertiary-container" id="email" name="email" placeholder="So I can write you back" required type="email"/>
+      </div>
+      <div class="flex flex-col gap-3">
+        <label class="font-caption-mono text-caption-mono italic text-on-surface-variant uppercase" for="needs">What Are You Building?</label>
+        <textarea class="bg-transparent border border-hairline px-4 py-5 font-body-main text-body-main text-primary focus:outline-none focus:border-accent-brick border-b-2 focus:border-b-accent-brick mech resize-none placeholder-on-tertiary-container" id="needs" name="needs" placeholder="A few sentences about your business and what you'd like the site to do..." required rows="5"></textarea>
+      </div>
+      <div class="flex flex-col gap-3">
+        <label class="font-caption-mono text-caption-mono italic text-on-surface-variant uppercase" for="source">How'd You Find Me?</label>
+        <input class="bg-transparent border border-hairline px-4 py-5 font-body-main text-body-main text-primary focus:outline-none focus:border-accent-brick border-b-2 focus:border-b-accent-brick mech placeholder-on-tertiary-container" id="source" name="source" placeholder="A friend, a search, a sticker on a lamppost..." type="text"/>
+      </div>
+      <!-- Honeypot for spam -->
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
+      <input type="hidden" name="_subject" value="New TrackLink inquiry"/>
+      <div class="pt-4 flex flex-col gap-4">
+        <button class="bg-weird-anchor text-primary font-subhead-bold text-subhead-bold py-6 px-12 border border-hairline hover:bg-accent-brick hover:text-white mech active:scale-95 self-start disabled:opacity-50" type="submit">
+          <span data-state="idle">Send It →</span>
+          <span data-state="sending" class="hidden">Sending…</span>
+        </button>
+        <p id="form-status" class="font-caption-mono text-caption-mono italic hidden"></p>
+      </div>
+    </form>
+    <script>
+      (function() {
+        var form = document.getElementById('booking-form');
+        if (!form) return;
+        var status = document.getElementById('form-status');
+        var btn = form.querySelector('button[type="submit"]');
+        var idle = btn.querySelector('[data-state="idle"]');
+        var sending = btn.querySelector('[data-state="sending"]');
+        form.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          btn.disabled = true;
+          idle.classList.add('hidden');
+          sending.classList.remove('hidden');
+          status.classList.add('hidden');
+          try {
+            var res = await fetch(form.action, {
+              method: 'POST',
+              body: new FormData(form),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (res.ok) {
+              form.reset();
+              status.textContent = '✓ Got it. I\'ll be in touch within a couple days.';
+              status.className = 'font-caption-mono text-caption-mono italic text-weird-anchor';
+            } else {
+              var data = await res.json().catch(function(){ return {}; });
+              status.textContent = (data.errors && data.errors[0] && data.errors[0].message) || 'Something went wrong. Please email fairweathernoah@gmail.com directly.';
+              status.className = 'font-caption-mono text-caption-mono italic text-accent-brick';
+            }
+          } catch (err) {
+            status.textContent = 'Network error. Please email fairweathernoah@gmail.com directly.';
+            status.className = 'font-caption-mono text-caption-mono italic text-accent-brick';
+          } finally {
+            btn.disabled = false;
+            idle.classList.remove('hidden');
+            sending.classList.add('hidden');
+            status.classList.remove('hidden');
+          }
+        });
+      })();
+    </script>
+  </section>
+</main>
+
+<!-- ─────────────── FOOTER (single) ─────────────── -->
+<footer class="bg-primary text-surface-cream w-full px-gutter pt-24 pb-12 flex flex-col gap-16 border-t border-hairline">
+  <div class="flex flex-col md:flex-row justify-between gap-12">
+    <div class="flex flex-col gap-6 max-w-md">
+      <p class="font-subhead-bold text-subhead-bold text-surface-cream max-w-sm">
+        Thoughtful websites, made by hand, for people who care.
+      </p>
+      <a href="mailto:fairweathernoah@gmail.com" class="font-caption-mono text-caption-mono text-weird-anchor font-bold hover:text-surface-cream mech border-b border-hairline pb-1 inline-block self-start">
+        fairweathernoah@gmail.com →
+      </a>
+    </div>
+    <nav class="flex flex-col gap-3 border-l border-hairline pl-6 md:items-end md:border-l-0 md:border-r-0">
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#mission">Mission Statement</a>
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#pricing">Pricing</a>
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#about">About</a>
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#book">Book</a>
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest mt-4" href="#">Terms</a>
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#">Privacy</a>
+    </nav>
+  </div>
+
+  <!-- Massive wordmark -->
+  <div class="wordmark-mega text-surface-cream border-t border-hairline pt-12 select-none">
+    TrackLink
+  </div>
+
+  <div class="flex justify-between items-end border-t border-hairline pt-6">
+    <p class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-60 uppercase">
+      © 2024 TrackLink. Crafted by Noah Fairweather.
+    </p>
+    <span class="font-caption-mono text-caption-mono text-weird-anchor opacity-70">✱ ✱ ✱</span>
   </div>
 </footer>
 
 <script>
-  // NAV scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-
-  // Hamburger
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-  // Reveal on scroll
-  function checkReveals() {
-    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-      if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('visible');
-    });
-  }
-  window.addEventListener('scroll', checkReveals, { passive: true });
-  window.addEventListener('resize', checkReveals, { passive: true });
-  checkReveals();
-  setTimeout(checkReveals, 300);
-  setTimeout(checkReveals, 800);
-
-  // Typing effect
-  const lines = ['Built to Impress', 'Ready in Days', 'Made to Convert', 'Yours to Own'];
-  let lineIdx = 0, charIdx = 0, deleting = false;
-  const typedEl = document.getElementById('typedLine');
-  const cursorEl = document.getElementById('typeCursor');
-  function typeStep() {
-    const line = lines[lineIdx];
-    if (!deleting) {
-      charIdx++;
-      typedEl.textContent = line.slice(0, charIdx);
-      if (charIdx === line.length) { deleting = true; setTimeout(typeStep, 2200); return; }
-      setTimeout(typeStep, 68);
-    } else {
-      charIdx--;
-      typedEl.textContent = line.slice(0, charIdx);
-      if (charIdx === 0) { deleting = false; lineIdx = (lineIdx + 1) % lines.length; setTimeout(typeStep, 400); return; }
-      setTimeout(typeStep, 38);
-    }
-  }
-  setTimeout(typeStep, 900);
-
-  // Contact form
-  function handleSubmit(e) {
-    e.preventDefault();
-    const name = document.getElementById('nameInput').value;
-    const email = document.getElementById('emailInput').value;
-    const msg = document.getElementById('msgInput').value;
-    const subject = encodeURIComponent('Website Inquiry from ' + name);
-    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
-    window.open('https://mail.google.com/mail/?view=cm&to=fairweathernoah@gmail.com&su=' + subject + '&body=' + body, '_blank');
-    document.getElementById('contactForm').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  }
+  const btn = document.getElementById('menu-btn');
+  btn?.addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => document.body.classList.remove('menu-open'));
+  });
 </script>
-
 </body>
 </html>
