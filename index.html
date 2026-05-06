@@ -148,27 +148,70 @@
   <!-- ─────────────── HERO ─────────────── -->
   <section class="min-h-[80vh] flex flex-col justify-between px-gutter py-16 md:py-24 border-b border-hairline relative">
     <div class="w-full max-w-[90%] md:max-w-5xl z-10">
-      <h1 class="font-heading-lg text-text-main break-words hyphens-auto" style="font-size: clamp(56px, 10vw, 116px); line-height: 1; letter-spacing: -0.02em; font-weight: 400;">
+      <h1 class="font-heading-lg text-text-main break-words hyphens-auto" style="font-size: clamp(64px, 11.5vw, 140px); line-height: 0.98; letter-spacing: -0.025em; font-weight: 400;">
         We build sites<br/>that fit you<span class="text-accent-brick">.</span>
       </h1>
     </div>
 
+    <!-- Hero typewriter value statement -->
+    <div class="mt-10 z-10">
+      <p class="text-accent-brick min-h-[1.2em]" style="font-family: 'Newsreader', serif; font-style: italic; font-weight: 400; font-size: clamp(28px, 4.5vw, 56px); line-height: 1.15; letter-spacing: -0.01em;">
+        <span id="typed"></span><span class="blink" id="typed-caret">_</span>
+      </p>
+    </div>
+    <script>
+      (function() {
+        var phrases = [
+          "Built to last.",
+          "Designed for you, not a template.",
+          "Fast, light, and yours to keep.",
+          "Every pixel made by hand.",
+          "One project at a time."
+        ];
+        var el = document.getElementById('typed');
+        if (!el) return;
+        var p = 0, c = 0, deleting = false;
+        function tick() {
+          var phrase = phrases[p];
+          if (!deleting) {
+            c++;
+            el.textContent = phrase.slice(0, c);
+            if (c >= phrase.length) {
+              deleting = true;
+              return setTimeout(tick, 1600);
+            }
+            return setTimeout(tick, 55 + Math.random() * 40);
+          } else {
+            c--;
+            el.textContent = phrase.slice(0, c);
+            if (c <= 0) {
+              deleting = false;
+              p = (p + 1) % phrases.length;
+              return setTimeout(tick, 350);
+            }
+            return setTimeout(tick, 25);
+          }
+        }
+        tick();
+      })();
+    </script>
+
     <div class="mt-16 md:mt-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-12 z-10">
-      <div class="w-full md:w-[440px] flex flex-col gap-8">
-        <p class="font-body-main text-body-main text-on-surface-variant">
+      <div class="w-full md:w-[520px] flex flex-col gap-8">
+        <p class="text-on-surface-variant" style="font-family: 'Newsreader', serif; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.4; font-weight: 400;">
           Thoughtful websites for small businesses. Built by hand, made to last, and designed to feel like you — not like everyone else.
         </p>
         <a href="#book" class="inline-flex items-center justify-center bg-weird-anchor text-surface-cream font-caption-mono text-caption-mono uppercase px-8 py-5 border-2 border-transparent hover:border-text-main hover:bg-transparent hover:text-text-main mech w-full md:w-auto cursor-crosshair">
           Start a Project →
         </a>
       </div>
-      <div class="hidden md:block w-[400px] h-[340px] border border-hairline relative bg-surface-container-low overflow-hidden float-y">
+      <div class="hidden md:block w-[500px] h-[420px] border border-hairline relative bg-surface-container-low overflow-hidden float-y">
         <!-- Mock browser chrome -->
         <div class="flex items-center gap-1.5 px-3 py-2 border-b border-hairline bg-surface-cream">
           <span class="w-2.5 h-2.5 rounded-full bg-accent-brick/70"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-weird-anchor/70"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/30"></span>
-          <span class="font-caption-mono text-[10px] text-on-surface-variant ml-3">tracklink.online</span>
+          <span class="font-caption-mono text-[10px] text-on-surface-variant ml-3">yourwebsite.com</span>
         </div>
         <!-- Mock website content -->
         <div class="p-5 flex flex-col gap-4">
@@ -261,8 +304,8 @@
     <h2 class="font-heading-lg text-heading-lg text-primary uppercase max-w-4xl break-words hyphens-auto">
       Pay Once.<br/>Own It.
     </h2>
-    <div class="flex flex-col gap-4 max-w-xl md:pl-[30%]">
-      <p class="font-body-main text-body-main text-on-surface-variant">
+    <div class="flex flex-col gap-4 max-w-3xl">
+      <p class="text-on-surface-variant" style="font-family: 'Newsreader', serif; font-size: clamp(22px, 2vw, 32px); line-height: 1.35; font-weight: 400;">
         No monthly fees. No surprise renewals. You pay once, and the site is yours to keep — plus a custom domain and a friendly amount of support to get you started.
       </p>
       <span class="font-caption-mono text-caption-mono italic text-accent-brick border-l-2 border-accent-brick pl-4 py-1">
