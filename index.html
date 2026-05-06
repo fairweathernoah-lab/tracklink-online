@@ -146,9 +146,38 @@
 <main id="top" class="flex-grow flex flex-col w-full">
 
   <!-- ─────────────── HERO ─────────────── -->
-  <section class="min-h-[80vh] flex flex-col justify-between px-gutter py-16 md:py-24 border-b border-hairline relative">
-    <div class="w-full max-w-[90%] md:max-w-5xl z-10">
-      <h1 class="font-heading-lg text-text-main break-words hyphens-auto" style="font-size: clamp(64px, 11.5vw, 140px); line-height: 0.98; letter-spacing: -0.025em; font-weight: 400;">
+  <section class="min-h-[80vh] flex flex-col justify-between px-gutter py-16 md:py-24 border-b border-hairline relative overflow-hidden">
+    <div class="relative w-full z-10">
+      <!-- Mock website behind/beside title -->
+      <div class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[380px] h-[320px] border border-hairline bg-surface-container-low overflow-hidden float-y z-0 shadow-xl">
+        <!-- Mock browser chrome -->
+        <div class="flex items-center gap-1.5 px-3 py-2 border-b border-hairline bg-surface-cream">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-brick/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-weird-anchor/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/30"></span>
+          <span class="font-caption-mono text-[10px] text-on-surface-variant ml-3">yourwebsite.com</span>
+        </div>
+        <div class="p-5 flex flex-col gap-4">
+          <div class="flex justify-between items-center">
+            <div class="h-3 w-20 bg-primary"></div>
+            <div class="flex gap-2"><div class="h-2 w-8 bg-on-surface-variant/30"></div><div class="h-2 w-8 bg-on-surface-variant/30"></div><div class="h-2 w-8 bg-accent-brick/60"></div></div>
+          </div>
+          <div class="h-5 w-3/4 bg-primary mt-2"></div>
+          <div class="h-3 w-1/2 bg-on-surface-variant/40"></div>
+          <div class="h-2 w-5/6 bg-on-surface-variant/30"></div>
+          <div class="h-2 w-2/3 bg-on-surface-variant/30"></div>
+          <div class="grid grid-cols-3 gap-2 mt-2">
+            <div class="h-16 bg-surface-dim border border-hairline"></div>
+            <div class="h-16 bg-accent-brick/30 border border-hairline"></div>
+            <div class="h-16 bg-weird-anchor/30 border border-hairline"></div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="h-7 w-28 bg-weird-anchor"></div>
+            <div class="h-2 w-20 bg-on-surface-variant/30"></div>
+          </div>
+        </div>
+      </div>
+      <h1 class="font-heading-lg text-text-main break-words hyphens-auto relative z-10" style="font-size: clamp(64px, 11.5vw, 140px); line-height: 0.98; letter-spacing: -0.025em; font-weight: 400;">
         We build sites<br/>that fit you<span class="text-accent-brick">.</span>
       </h1>
     </div>
@@ -204,35 +233,6 @@
         <a href="#book" class="inline-flex items-center justify-center bg-weird-anchor text-surface-cream font-caption-mono text-caption-mono uppercase px-8 py-5 border-2 border-transparent hover:border-text-main hover:bg-transparent hover:text-text-main mech w-full md:w-auto cursor-crosshair">
           Start a Project →
         </a>
-      </div>
-      <div class="hidden md:block w-[500px] h-[420px] border border-hairline relative bg-surface-container-low overflow-hidden float-y">
-        <!-- Mock browser chrome -->
-        <div class="flex items-center gap-1.5 px-3 py-2 border-b border-hairline bg-surface-cream">
-          <span class="w-2.5 h-2.5 rounded-full bg-accent-brick/70"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-weird-anchor/70"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/30"></span>
-          <span class="font-caption-mono text-[10px] text-on-surface-variant ml-3">yourwebsite.com</span>
-        </div>
-        <!-- Mock website content -->
-        <div class="p-5 flex flex-col gap-4">
-          <div class="flex justify-between items-center">
-            <div class="h-3 w-20 bg-primary"></div>
-            <div class="flex gap-2"><div class="h-2 w-8 bg-on-surface-variant/30"></div><div class="h-2 w-8 bg-on-surface-variant/30"></div><div class="h-2 w-8 bg-accent-brick/60"></div></div>
-          </div>
-          <div class="h-5 w-3/4 bg-primary mt-2"></div>
-          <div class="h-3 w-1/2 bg-on-surface-variant/40"></div>
-          <div class="h-2 w-5/6 bg-on-surface-variant/30"></div>
-          <div class="h-2 w-2/3 bg-on-surface-variant/30"></div>
-          <div class="grid grid-cols-3 gap-2 mt-2">
-            <div class="h-20 bg-surface-dim border border-hairline"></div>
-            <div class="h-20 bg-accent-brick/30 border border-hairline"></div>
-            <div class="h-20 bg-weird-anchor/30 border border-hairline"></div>
-          </div>
-          <div class="flex items-center justify-between mt-2">
-            <div class="h-7 w-28 bg-weird-anchor"></div>
-            <div class="h-2 w-20 bg-on-surface-variant/30"></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -380,11 +380,11 @@
           Noah<br/>Fairweather
         </h2>
       </div>
-      <div class="flex flex-col gap-8 sm:pl-[20%]">
+      <div class="flex flex-col gap-8">
         <p class="font-subhead-bold text-subhead-bold text-primary">
           I'm Noah. I'm picky, and your site will be better for it.
         </p>
-        <div class="flex flex-col gap-5 font-body-main text-body-main text-on-surface-variant max-w-xl">
+        <div class="flex flex-col gap-5 font-body-main text-body-main text-on-surface-variant max-w-2xl">
           <p>
             I started TrackLink out of a small apartment in London because I was tired of watching small businesses get handed cookie‑cutter sites with monthly fees, slow load times, and zero personality. I knew we could do better — a lot better — so I sat down and started building.
           </p>
@@ -407,9 +407,9 @@
 
   <!-- ─────────────── BOOK ─────────────── -->
   <section id="book" class="px-gutter pt-section-tight pb-24 border-b border-hairline">
-    <div class="flex flex-col gap-8 border-b border-hairline pb-12">
+    <div class="max-w-2xl mx-auto w-full flex flex-col gap-8 border-b border-hairline pb-12 text-center items-center">
       <h2 class="font-heading-lg text-heading-lg text-primary">Say Hello<span class="text-accent-brick blink">_</span></h2>
-      <div class="flex flex-col gap-2 border-l border-hairline pl-4 ml-2 max-w-xl">
+      <div class="flex flex-col gap-2 max-w-xl">
         <p class="font-body-main text-body-main text-on-surface-variant">
           Tell me what you're working on. This form goes straight to my inbox at
           <a class="text-accent-brick hover:bg-accent-brick hover:text-white mech px-1 border-b border-hairline" href="mailto:fairweathernoah@gmail.com">fairweathernoah@gmail.com</a>.
@@ -418,7 +418,7 @@
       </div>
     </div>
 
-    <form id="booking-form" action="https://formspree.io/f/xykojjzn" method="POST" class="flex flex-col gap-10 w-full max-w-2xl pt-12">
+    <form id="booking-form" action="https://formspree.io/f/xykojjzn" method="POST" class="flex flex-col gap-10 w-full max-w-2xl mx-auto pt-12">
       <div class="flex flex-col gap-3">
         <label class="font-caption-mono text-caption-mono italic text-on-surface-variant uppercase" for="name">Your Name</label>
         <input class="bg-transparent border border-hairline px-4 py-5 font-body-main text-body-main text-primary focus:outline-none focus:border-accent-brick border-b-2 focus:border-b-accent-brick mech placeholder-on-tertiary-container" id="name" name="name" placeholder="What should I call you?" required type="text"/>
