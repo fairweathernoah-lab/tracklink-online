@@ -118,6 +118,20 @@
   /* Mock screen subtle drift */
   @keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
   .float-y { animation: float-y 5s ease-in-out infinite; }
+
+  /* Lead gen: pulsing dot */
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 77, 38, 0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(212, 77, 38, 0); }
+  }
+  .pulse-dot { animation: pulse-dot 1.6s ease-out infinite; }
+
+  /* Lead gen: inbox row stagger-in */
+  @keyframes row-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .row-in { animation: row-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
 </style>
 </head>
 
@@ -138,6 +152,7 @@
   <nav id="mobile-menu" class="absolute left-0 right-0 top-full bg-surface-cream border-b border-hairline px-gutter py-6 flex flex-col gap-4 transform -translate-y-2 opacity-0 pointer-events-none mech">
     <a href="#mission" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">Mission Statement</a>
     <a href="#pricing" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">Pricing</a>
+    <a href="#lead-gen" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">AI Lead Gen</a>
     <a href="#about" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">About</a>
     <a href="#book" class="font-caption-mono text-caption-mono uppercase tracking-widest hover:text-accent-brick">Book</a>
   </nav>
@@ -372,6 +387,165 @@
     </article>
   </section>
 
+  <!-- ─────────────── AI LEAD GEN ADD-ON ─────────────── -->
+  <section id="lead-gen" class="px-gutter pt-section-tight pb-16 border-b border-hairline flex flex-col gap-8">
+    <div class="flex items-center gap-3 flex-wrap">
+      <span class="font-caption-mono text-caption-mono italic text-accent-brick uppercase tracking-widest">✱ The Add-On</span>
+      <span class="font-caption-mono text-caption-mono uppercase border border-hairline px-3 py-1">Premium clients only</span>
+      <span class="font-caption-mono text-caption-mono uppercase flex items-center gap-2 text-on-surface-variant">
+        <span class="w-2 h-2 bg-accent-brick block pulse-dot"></span> Live
+      </span>
+    </div>
+    <h2 class="font-heading-lg text-heading-lg text-primary uppercase max-w-5xl break-words hyphens-auto">
+      An AI that fills<br/>your inbox<span class="text-accent-brick">.</span>
+    </h2>
+    <div class="flex flex-col gap-4 max-w-3xl">
+      <p class="text-on-surface-variant" style="font-family: 'Newsreader', serif; font-size: clamp(22px, 2vw, 32px); line-height: 1.35; font-weight: 400;">
+        A lead-gen system that scrapes directories, qualifies prospects, replies in under sixty seconds, and books calls straight to your calendar — while you sleep.
+      </p>
+      <span class="font-caption-mono text-caption-mono italic text-accent-brick border-l-2 border-accent-brick pl-4 py-1">
+        We build it. You keep it running.
+      </span>
+    </div>
+  </section>
+
+  <!-- AI Lead Gen — featured card (matches pricing card system) -->
+  <section class="grid grid-cols-1 lg:grid-cols-5 w-full border-b border-hairline">
+    <!-- Left: pitch card (3 cols) -->
+    <article class="pricing-card lg:col-span-3 p-gutter border-b lg:border-b-0 lg:border-r border-hairline flex flex-col gap-12 bg-primary text-surface-cream py-16 relative">
+      <div class="absolute -top-px right-0 bg-accent-brick text-white font-caption-mono text-caption-mono uppercase tracking-widest px-4 py-2">
+        New
+      </div>
+      <header class="flex flex-col gap-4">
+        <span class="font-caption-mono text-caption-mono italic text-tertiary-fixed-dim flex items-center gap-2">
+          <span class="w-4 h-px bg-surface-cream block"></span> ADD-ON · PREMIUM ONLY
+        </span>
+        <h3 class="font-heading-lg text-heading-lg text-surface-cream uppercase">The Lead Engine</h3>
+      </header>
+
+      <div class="font-stat-numeric text-stat-numeric text-surface-cream leading-none flex items-start gap-1">
+        <span class="text-3xl mt-1 text-weird-anchor">$</span>150<span class="text-3xl self-end mb-2 text-tertiary-fixed-dim ml-2">/ mo</span>
+      </div>
+
+      <!-- Proof row -->
+      <div class="grid grid-cols-3 gap-4 border-y border-[#333] py-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-stat-numeric text-weird-anchor" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1; font-weight: 700;">~40</span>
+          <span class="font-caption-mono text-caption-mono uppercase text-tertiary-fixed-dim">Leads / month</span>
+        </div>
+        <div class="flex flex-col gap-1 border-l border-[#333] pl-4">
+          <span class="font-stat-numeric text-weird-anchor" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1; font-weight: 700;">3×</span>
+          <span class="font-caption-mono text-caption-mono uppercase text-tertiary-fixed-dim">Booked calls</span>
+        </div>
+        <div class="flex flex-col gap-1 border-l border-[#333] pl-4">
+          <span class="font-stat-numeric text-weird-anchor" style="font-size: clamp(28px, 3.2vw, 40px); line-height: 1; font-weight: 700;">&lt;60s</span>
+          <span class="font-caption-mono text-caption-mono uppercase text-tertiary-fixed-dim">Reply time</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 mt-auto">
+        <ul class="flex flex-col gap-4 font-body-main text-body-main text-surface-cream">
+          <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">bolt</span><span>Replies to every lead in under sixty seconds</span></li>
+          <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">bedtime</span><span>Works while you sleep — nights, weekends, holidays</span></li>
+          <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">hub</span><span>Plugs into the CRM you already use</span></li>
+          <li class="flex items-start gap-4"><span class="material-symbols-outlined text-weird-anchor mt-1">verified</span><span>Qualifies and books — you only talk to buyers</span></li>
+        </ul>
+        <a href="#book" class="w-full bg-accent-brick border-2 border-accent-brick py-4 px-6 font-subhead-bold text-subhead-bold text-white hover:bg-transparent hover:text-accent-brick mech flex justify-between items-center group">
+          <span class="uppercase tracking-wide">Add it to my project</span>
+          <span class="material-symbols-outlined group-hover:translate-x-2 mech">arrow_forward</span>
+        </a>
+        <p class="font-caption-mono text-caption-mono italic text-tertiary-fixed-dim">$150/mo · cancel anytime · Premium builds only</p>
+      </div>
+    </article>
+
+    <!-- Right: mock inbox (2 cols) -->
+    <aside class="lg:col-span-2 p-gutter bg-surface-container-low py-16 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span class="font-caption-mono text-caption-mono italic text-on-surface-variant uppercase tracking-widest">A morning, automated</span>
+        <span class="font-caption-mono text-caption-mono uppercase text-accent-brick">12 new</span>
+      </div>
+
+      <!-- Mock inbox window -->
+      <div class="border border-hairline bg-surface-cream overflow-hidden shadow-xl">
+        <!-- Chrome -->
+        <div class="flex items-center gap-1.5 px-3 py-2 border-b border-hairline bg-surface-base">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-brick/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-weird-anchor/70"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant/30"></span>
+          <span class="font-caption-mono text-[10px] text-on-surface-variant ml-3 flex-1 text-center">Inbox — you@yourbusiness.com</span>
+        </div>
+
+        <!-- Rows -->
+        <ul class="flex flex-col">
+          <li class="row-in flex gap-3 px-4 py-4 border-b border-hairline bg-surface-cream" style="animation-delay: 0.05s">
+            <div class="w-9 h-9 bg-accent-brick text-surface-cream flex items-center justify-center font-caption-mono text-[11px] shrink-0">SM</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-subhead-bold text-[14px] text-primary">Sarah M.</span>
+                <span class="font-caption-mono text-[10px] uppercase tracking-wider bg-accent-brick/10 text-accent-brick px-1.5 py-0.5">✱ AI replied · 42s</span>
+                <span class="font-caption-mono text-[10px] text-on-surface-variant ml-auto">9:14 AM</span>
+              </div>
+              <p class="font-body-main text-[14px] text-primary leading-snug mt-1">Quote request — patio renovation</p>
+              <p class="font-body-main text-[12px] text-on-surface-variant leading-snug mt-1 truncate">Hi Sarah, thanks for reaching out. I'd love to learn more about your patio — do you have a sense of square footage?…</p>
+              <span class="inline-block mt-2 font-caption-mono text-[10px] uppercase tracking-wider bg-weird-anchor/15 text-weird-anchor px-1.5 py-0.5">● Call booked — Thu 2pm</span>
+            </div>
+          </li>
+
+          <li class="row-in flex gap-3 px-4 py-4 border-b border-hairline bg-surface-cream" style="animation-delay: 0.15s">
+            <div class="w-9 h-9 bg-weird-anchor text-surface-cream flex items-center justify-center font-caption-mono text-[11px] shrink-0">DK</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-subhead-bold text-[14px] text-primary">David K.</span>
+                <span class="font-caption-mono text-[10px] uppercase tracking-wider bg-accent-brick/10 text-accent-brick px-1.5 py-0.5">✱ AI replied · 38s</span>
+                <span class="font-caption-mono text-[10px] text-on-surface-variant ml-auto">8:47 AM</span>
+              </div>
+              <p class="font-body-main text-[14px] text-primary leading-snug mt-1">Website inquiry — from Google</p>
+              <p class="font-body-main text-[12px] text-on-surface-variant leading-snug mt-1 truncate">Hey David — happy to put together a quick proposal. Mind if I ask a couple of questions about your business first?…</p>
+              <span class="inline-block mt-2 font-caption-mono text-[10px] uppercase tracking-wider bg-accent-brick/15 text-accent-brick px-1.5 py-0.5">● Qualified — hot lead</span>
+            </div>
+          </li>
+
+          <li class="row-in flex gap-3 px-4 py-4 border-b border-hairline bg-surface-cream" style="animation-delay: 0.25s">
+            <div class="w-9 h-9 bg-primary text-surface-cream flex items-center justify-center font-caption-mono text-[11px] shrink-0">JL</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-subhead-bold text-[14px] text-primary">Jenna L.</span>
+                <span class="font-caption-mono text-[10px] uppercase tracking-wider bg-accent-brick/10 text-accent-brick px-1.5 py-0.5">✱ AI replied · 51s</span>
+                <span class="font-caption-mono text-[10px] text-on-surface-variant ml-auto">7:02 AM</span>
+              </div>
+              <p class="font-body-main text-[14px] text-primary leading-snug mt-1">Pricing question</p>
+              <p class="font-body-main text-[12px] text-on-surface-variant leading-snug mt-1 truncate">Hi Jenna, the Standard is $500 one-time — here's what's included, and a link to grab a 15-min call if it sounds right…</p>
+              <span class="inline-block mt-2 font-caption-mono text-[10px] uppercase tracking-wider bg-weird-anchor/15 text-weird-anchor px-1.5 py-0.5">● Call booked — Fri 10am</span>
+            </div>
+          </li>
+
+          <li class="row-in flex gap-3 px-4 py-4 bg-surface-cream opacity-70" style="animation-delay: 0.35s">
+            <div class="w-9 h-9 bg-on-surface-variant text-surface-cream flex items-center justify-center font-caption-mono text-[11px] shrink-0">MR</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-subhead-bold text-[14px] text-primary">Marcus R.</span>
+                <span class="font-caption-mono text-[10px] uppercase tracking-wider bg-accent-brick/10 text-accent-brick px-1.5 py-0.5">✱ AI replied · 1m</span>
+                <span class="font-caption-mono text-[10px] text-on-surface-variant ml-auto">Yesterday</span>
+              </div>
+              <p class="font-body-main text-[14px] text-primary leading-snug mt-1">Re: Following up</p>
+              <p class="font-body-main text-[12px] text-on-surface-variant leading-snug mt-1 truncate">No worries Marcus — I'll check back in a couple of weeks. In the meantime, here's a quick look at recent work…</p>
+              <span class="inline-block mt-2 font-caption-mono text-[10px] uppercase tracking-wider bg-on-surface-variant/15 text-on-surface-variant px-1.5 py-0.5">● Nurture — 7-day follow-up</span>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Footer of inbox -->
+        <div class="px-4 py-3 border-t border-hairline bg-surface-base">
+          <span class="font-caption-mono text-caption-mono italic text-on-surface-variant">→ Synced with HubSpot · Pipedrive · Notion</span>
+        </div>
+      </div>
+
+      <p class="font-caption-mono text-caption-mono italic text-on-surface-variant border-l-2 border-weird-anchor pl-4">
+        Scrape · qualify · reply · book — all before you've poured a coffee.
+      </p>
+    </aside>
+  </section>
+
   <!-- ─────────────── ABOUT ─────────────── -->
   <section id="about" class="px-gutter pt-section-tight pb-24 border-b border-hairline relative">
     <div class="flex flex-col gap-10 max-w-4xl">
@@ -504,6 +678,7 @@
     <nav class="flex flex-col gap-3 border-l border-hairline pl-6 md:items-end md:border-l-0 md:border-r-0">
       <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#mission">Mission Statement</a>
       <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#pricing">Pricing</a>
+      <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#lead-gen">AI Lead Gen</a>
       <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#about">About</a>
       <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest" href="#book">Book</a>
       <a class="font-caption-mono text-caption-mono italic text-on-tertiary-container opacity-70 hover:opacity-100 hover:text-accent-brick mech cursor-crosshair uppercase tracking-widest mt-4" href="#">Terms</a>
